@@ -12,6 +12,7 @@ API keys live only in Netlify environment variables. Never write a key into any 
 ## Writing (site copy, docs, comments, PRs)
 
 - Plain language, active voice, sentence case. No exclamation points.
+- The exception is display headlines, which use title case: the home hero ("Build a Future Here" and the college headlines in `COLLEGE_HEADLINES`) and big section headlines like "An Education Built for the Northwest and Beyond". Other headings, buttons, and labels stay in sentence case.
 - Buttons and links say what happens ("See your path", "Save to Your Path"), never "Learn more" or "Click here".
 - Name features with their constant (e.g. `WORKBENCH_LABEL`), not a literal, so renaming is one change.
 - Code reads like the code around it: small plain functions, comments that explain why, no clever abstractions.
