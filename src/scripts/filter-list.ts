@@ -37,11 +37,13 @@ document.querySelectorAll<HTMLFormElement>("[data-filter-form]").forEach((form) 
     e.preventDefault();
     apply();
   });
-  // A search passed in the address (?q=nurse, as the home page's Explore programs box
-  // sends without JavaScript) fills the search box
-  const q = new URLSearchParams(location.search).get("q");
-  const search = form.elements.namedItem("q");
-  if (q && search instanceof HTMLInputElement) search.value = q;
+  // Filters passed in the address (?q=nurse, or ?level=Master's as the home
+  // page's Explore programs box sends) fill in the form
+  for (const [name, value] of new URLSearchParams(location.search)) {
+    const field = form.elements.namedItem(name);
+    if (field instanceof HTMLInputElement) field.value = value;
+    else if (field instanceof HTMLSelectElement && [...field.options].some((o) => o.value === value)) field.value = value;
+  }
   // Apply right away too, so default selections (like "Upcoming") take effect
   apply();
 });

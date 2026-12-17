@@ -1,39 +1,44 @@
-// The home page's "Explore programs" finder (src/components/ExploreFinder.astro). "Career" suggests careers as people
-// type (combobox.ts); "I need help with" lists student services. Go opens
-// the picked career's page, or else the picked service's page. Something
-// typed but not picked opens the careers list filtered by it, which is also
-// what the form does without JavaScript.
+// The home page's "Explore programs" finder (src/components/ExploreFinder.astro):
+// a faceted pair of dropdowns. Choosing a degree level narrows the Program
+// list to that level; choosing a program first sets the level to match. Go
+// opens the program, or with only a level, the programs list filtered by it.
 
-import { combobox } from "./combobox.ts";
 import { announce } from "./enhance.ts";
-import { matchCareers, type CareerOption } from "../lib/discover.ts";
-import { pagePath } from "../lib/urls.ts";
 
 const form = document.querySelector<HTMLFormElement>("[data-discover]");
 
 if (form) {
-  const careers: CareerOption[] = JSON.parse(document.getElementById("discover-career-options")?.textContent ?? "[]");
-  const input = form.querySelector<HTMLInputElement>("#discover-career")!;
-  const list = form.querySelector<HTMLElement>("#discover-careers")!;
-  const service = form.querySelector<HTMLSelectElement>("#discover-service")!;
+  const level = form.querySelector<HTMLSelectElement>("#finder-level")!;
+  const program = form.querySelector<HTMLSelectElement>("#finder-program")!;
+  // Every program, as the page has them grouped by level
+  const placeholder = program.options[0];
+  const groups = [...program.querySelectorAll("optgroup")];
 
-  combobox(input, list, {
-    suggest: (query) => matchCareers(careers, query).map((m) => ({ id: m.id, label: m.name, meta: m.via && `Also called ${m.via}` })),
-    pick: (id) => (input.value = careers.find((c) => c.id === id)?.name ?? input.value),
-    counts: ["career matches", "careers match"],
+  // The Program list for the chosen level (every level, grouped, for "Any level")
+  const showLevel = () => {
+    const chosen = program.value;
+    const group = groups.find((g) => g.dataset.level === level.value);
+    program.replaceChildren(placeholder, ...(group ? [...group.children].map((o) => o.cloneNode(true)) : groups));
+    program.value = [...program.options].some((o) => o.value === chosen) ? chosen : "";
+    if (group) announce(`Program list shows ${group.children.length} ${level.value} programs.`);
+  };
+
+  level.addEventListener("change", showLevel);
+  program.addEventListener("change", () => {
+    const of = program.selectedOptions[0]?.closest("optgroup")?.dataset.level;
+    if (of && !level.value) {
+      level.value = of;
+      showLevel();
+    }
   });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const typed = input.value.trim();
-    // A picked suggestion fills in the career's exact name
-    const career = careers.find((c) => c.name.toLowerCase() === typed.toLowerCase());
-    if (career) location.href = pagePath("careers", career.id);
-    else if (typed) location.href = `${form.action}?q=${encodeURIComponent(typed)}`;
-    else if (service.value) location.href = service.value;
+    if (program.value) location.href = program.value;
+    else if (level.value) location.href = `${form.action}?level=${encodeURIComponent(level.value)}`;
     else {
-      announce("Pick a career or a service, then choose Go.");
-      input.focus();
+      announce("Choose a degree level or a program, then choose Go.");
+      level.focus();
     }
   });
 }
