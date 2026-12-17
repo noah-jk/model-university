@@ -1,0 +1,103 @@
+---
+// The home page's first next step, "Explore programs", with a way in: pick a
+// degree level, then a program at that level (src/scripts/discover.ts). It
+// looks like the next-step tile (NextStep.astro), which takes its place once
+// a program has been viewed (src/pages/index.astro decides which shows). A
+// form can't sit inside the tile's link, so it's its own panel.
+//
+// Without JavaScript the Program list shows every program, and Go opens the
+// programs list filtered by the level.
+import { programs } from "../lib/catalog.ts";
+import { programsByLevel } from "../lib/discover.ts";
+import { JOURNEY } from "../lib/personalization-settings.ts";
+
+const explore = JOURNEY[0];
+const groups = programsByLevel(programs);
+---
+
+<div class="finder-panel">
+  <svg class="tree" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3 6 17h5l-6 9h22l-6-9h5z" /><path d="M14.5 26h3v3h-3z" /></svg>
+  <div class="finder-head">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg></span>
+    <h2 id="finder-title"><span class="eyebrow">Your next step<span class="visually-hidden">:</span></span> <span class="title">{explore.label}</span></h2>
+    <p class="pitch">Find a program that fits you, from nursing to data science. Choose a degree level, then a program.</p>
+  </div>
+  <form action={explore.href} method="get" data-discover aria-labelledby="finder-title">
+    <div class="field">
+      <label for="finder-level">Degree level</label>
+      <select id="finder-level" name="level">
+        <option value="">Any level</option>
+        {groups.map((g) => <option value={g.level}>{g.level}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="finder-program">Program</label>
+      <select id="finder-program">
+        <option value="">Choose a program</option>
+        {
+          groups.map((g) => (
+            <optgroup label={g.level} data-level={g.level}>
+              {g.programs.map((p) => (
+                <option value={p.url}>{p.name}</option>
+              ))}
+            </optgroup>
+          ))
+        }
+      </select>
+    </div>
+    <button type="submit" class="button arrow go">Go</button>
+  </form>
+  <p class="browse"><a href={explore.href}>Browse all programs</a></p>
+</div>
+<details class="note">
+  <summary>Why am I seeing this?</summary>
+  <p>Most students start by exploring programs. Viewing any program page completes this step, and this box gives way to the next one.</p>
+</details>
+
+<style>
+  /* The next-step tile's look (NextStep.astro): dark green in both light and dark mode */
+  .finder-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: var(--radius-s);
+    background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--forest), white 8%) 0%, var(--forest) 45%, color-mix(in srgb, var(--forest), black 30%) 100%);
+    color: var(--on-dark);
+    --heading: currentColor;
+    box-shadow: 0 10px 30px rgb(20 43 38 / 0.25), inset 0 0 0 1px rgb(220 229 195 / 0.15);
+  }
+  .tree { position: absolute; z-index: -1; right: 4rem; bottom: -6rem; width: 22rem; height: auto; fill: var(--on-forest-muted); opacity: 0.09; }
+  /* Like the tile: the icon beside the title, the pitch under both; on wider screens the icon spans both */
+  .finder-head { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "icon title" "pitch pitch"; gap: 0.75rem 1rem; align-items: center; }
+  .icon { grid-area: icon; }
+  h2 { grid-area: title; }
+  .pitch { grid-area: pitch; }
+  .icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--on-dark); color: var(--forest); }
+  .icon svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 48rem) {
+    .finder-head { grid-template-areas: "icon title" "icon pitch"; column-gap: clamp(1.25rem, 3vw, 2.5rem); row-gap: 0.5rem; }
+    .icon { width: 4.5rem; height: 4.5rem; }
+    .icon svg { width: 2.2rem; height: 2.2rem; }
+  }
+  h2 { display: grid; gap: 0.35rem; margin: 0; }
+  .eyebrow { font: 700 var(--step--1) / 1.2 var(--condensed); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-forest-muted); }
+  .title { font: 400 clamp(1.8rem, 3.5vw, 2.75rem) / 1.1 var(--serif); color: var(--on-dark); }
+  .pitch { margin: 0; max-width: 52ch; font-size: var(--step-1); line-height: 1.45; color: var(--on-forest-muted); }
+
+  form { display: grid; gap: 1rem; align-items: end; }
+  @media (min-width: 48rem) { form { grid-template-columns: 1fr 1fr auto; } }
+  label { display: block; font-weight: 600; margin-bottom: 0.35rem; color: var(--on-dark); }
+  /* The same height for the field, the list, and Go, so they line up */
+  select, .go { height: 3rem; min-height: 3rem; }
+  /* Go: light on the green (the page's one yellow button is in the hero) */
+  .go { background: var(--on-dark); border-color: var(--on-dark); color: var(--forest); }
+  .go:hover { background: var(--on-forest-muted); border-color: var(--on-forest-muted); color: var(--forest); }
+  .finder-panel :focus-visible { outline-color: var(--on-dark); }
+  .browse { margin: 0; }
+  .browse a { color: var(--on-dark); font-weight: 600; }
+
+  details { margin-top: 0.6rem; }
+</style>

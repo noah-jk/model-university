@@ -8,15 +8,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import AskAiMenu from "../components/AskAiMenu.astro";
 import McpAddress from "../components/McpAddress.astro";
 import EventList from "../components/EventList.astro";
+import ExploreFinder from "../components/ExploreFinder.astro";
 import NextStep from "../components/NextStep.astro";
 import PathHandoff from "../components/workbench/PathHandoff.astro";
 import NewsList from "../components/NewsList.astro";
 import { events, hasEnded } from "../lib/catalog.ts";
 import { collegePhotos } from "../lib/photos.ts";
-import { careers, services } from "../lib/catalog.ts";
-import { careerOptions, serviceGroups } from "../lib/discover.ts";
 import { COLLEGE_HEADLINES, PROFILE_KEY } from "../lib/personalization-settings.ts";
-import { SECTION_PATH } from "../lib/urls.ts";
 
 const [programs, courses, colleges] = await Promise.all([
   getCollection("programs"),
@@ -95,47 +93,31 @@ const prompt = `Help me find a program at ${siteConfig.name} using {origin}/llms
     </div>
   </section>
 
-  <section class="discover texture-foliage" aria-labelledby="discover-title">
-    <div class="discover-inner">
-      <form class="discover-card" action={`${SECTION_PATH.careers}/`} method="get" data-discover>
-        <h2 id="discover-title">Discover your path</h2>
-        <div class="discover-fields">
-          <div class="field">
-            <label for="discover-career">Career</label>
-            <div class="combo">
-              <input id="discover-career" name="q" type="text" role="combobox" aria-expanded="false" aria-controls="discover-careers" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="For example, nurse" />
-              <ul id="discover-careers" role="listbox" aria-label="Matching careers" hidden></ul>
-            </div>
-          </div>
-          <div class="field">
-            <label for="discover-service">I need help with</label>
-            <select id="discover-service" name="service">
-              <option value="">Choose a service</option>
-              {
-                serviceGroups(services).map((g) => (
-                  <optgroup label={g.category}>
-                    {g.services.map((s) => (
-                      <option value={s.url}>{s.name}</option>
-                    ))}
-                  </optgroup>
-                ))
-              }
-            </select>
-          </div>
-          <button type="submit" class="button arrow">Go</button>
-        </div>
-      </form>
-      <script is:inline type="application/json" id="discover-career-options" set:html={JSON.stringify(careerOptions(careers))} />
+  <section id="home-next-step" class="next-step" aria-label="Your next step">
+    <div id="home-finder">
+      <ExploreFinder />
     </div>
+    {
+      siteConfig.features.personalization && (
+        <>
+          <div id="home-next-tile" hidden>
+            <NextStep headingLevel="h2" wide />
+          </div>
+          <script is:inline define:vars={{ key: PROFILE_KEY }}>
+            // Once this tab has viewed a program, the next step is past
+            // "Explore programs": show the tile instead of the finder before
+            // the page is drawn. home-next-step.ts takes over from here.
+            try {
+              if (JSON.parse(sessionStorage.getItem(key) || "null")?.profile?.journey?.explore) {
+                document.getElementById("home-finder").hidden = true;
+                document.getElementById("home-next-tile").hidden = false;
+              }
+            } catch {}
+          </script>
+        </>
+      )
+    }
   </section>
-
-  {
-    siteConfig.features.personalization && (
-      <section id="home-next-step" class="next-step" aria-label="Your next step">
-        <NextStep headingLevel="h2" wide />
-      </section>
-    )
-  }
   <PathHandoff id="home" hideWhenContinuing={siteConfig.features.personalization} />
 
   <section class="split" aria-labelledby="split-title">
@@ -198,13 +180,13 @@ const prompt = `Help me find a program at ${siteConfig.name} using {origin}/llms
 </BaseLayout>
 
 <style>
-  /* Full-width bands: break out of the page column */
+  /* The hero is full width: it breaks out of the page column */
   :global(body) { overflow-x: clip; }
-  .hero, .discover { width: var(--page-width); margin-inline: calc(50% - var(--page-width) / 2); }
-  .hero-inner, .discover-inner { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  .hero { width: var(--page-width); margin-inline: calc(50% - var(--page-width) / 2); }
+  .hero-inner { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
 
   /* Hero: contours on sage, the headline and the one yellow action, and the
-     college photo, which hangs over the hero's bottom edge into the band below */
+     college photo, which hangs over the hero's bottom edge */
   .hero { margin-top: calc(-1 * clamp(2rem, 6vw, 4rem)); z-index: 1; }
   .hero-inner { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 5rem) 0; }
   @media (min-width: 56rem) {
@@ -222,24 +204,8 @@ const prompt = `Help me find a program at ${siteConfig.name} using {origin}/llms
   .hero :global(picture.incoming.in img) { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .hero :global(picture.incoming img) { transition: none; } }
 
-  /* Discover: halftone foliage with a solid card on top (no text on the foliage itself) */
-  .discover { margin-bottom: 4rem; padding-block: calc(3rem + clamp(2rem, 5vw, 3.5rem)) clamp(2rem, 5vw, 3.5rem); }
-  .discover-card { background: var(--paper); border-radius: var(--radius-s); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 8px 28px rgb(0 0 0 / 0.2); max-width: 56rem; }
-  .discover-card h2 { font-size: var(--step-3); margin: 0 0 1rem; }
-  .discover-fields { display: grid; gap: 1rem; align-items: end; }
-  @media (min-width: 48rem) { .discover-fields { grid-template-columns: 1fr 1fr auto; } }
-  .discover .field label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
-  /* The same height for the field, the list, and Go, so they line up */
-  .discover .field input, .discover .field select, .discover .button { height: 3rem; min-height: 3rem; }
-  .combo { position: relative; }
-  .combo ul { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 2px); max-height: 18rem; overflow-y: auto; margin: 0; padding: 0.25rem 0; list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); }
-  .combo :global([role="option"]) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; padding: 0.55rem 0.75rem; cursor: pointer; }
-  .combo :global([role="option"]:hover), .combo :global([role="option"][aria-selected="true"]) { background: var(--mist); color: var(--fir); }
-  /* The highlighted suggestion is marked by more than color */
-  .combo :global([role="option"][aria-selected="true"]) { box-shadow: inset 3px 0 0 var(--fir); font-weight: 600; }
-  .combo :global(.option-meta) { color: var(--muted); font-size: var(--step--1); font-weight: 400; }
-
-  .next-step { margin-bottom: 4rem; }
+  /* Room above for the hero photo, which hangs 3rem below the hero */
+  .next-step { margin: calc(3rem + clamp(1.5rem, 4vw, 2.5rem)) 0 4rem; }
 
   .split { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; margin-bottom: 4rem; }
   @media (min-width: 48rem) { .split { grid-template-columns: 1fr 1fr; } }
