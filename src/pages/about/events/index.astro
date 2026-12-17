@@ -55,6 +55,24 @@ const prompt = `Help me find events at ${siteConfig.name} using {origin}/about/e
 
   <p id="event-list-count" class="results-count" aria-live="polite">{events.length} events</p>
   <EventList events={events} id="event-list" headingLevel={2} />
+  <script is:inline>
+    // The "When" filter starts on "Upcoming", so hide past events before the
+    // page is drawn rather than when filter-list.ts runs, which would shift
+    // the page. filter-list.ts and past-events.ts then apply every filter
+    // as usual. Skipped when the address picks another "When".
+    (() => {
+      const when = new URLSearchParams(location.search).get("when");
+      if (when !== null && when !== "upcoming") return;
+      const now = new Date();
+      let shown = 0;
+      for (const item of document.querySelectorAll("#event-list > li")) {
+        item.dataset.when = new Date(item.dataset.ends) < now ? "past" : "upcoming";
+        item.hidden = item.dataset.when === "past";
+        if (!item.hidden) shown++;
+      }
+      document.getElementById("event-list-count").textContent = `${shown} ${shown === 1 ? "event" : "events"}`;
+    })();
+  </script>
 </BaseLayout>
 
 <script>

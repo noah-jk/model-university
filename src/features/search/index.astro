@@ -40,7 +40,10 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
         <input id="search-q" name="q" type="search" value={query} maxlength={MAX_QUERY} autocomplete="off" aria-describedby="search-hint" />
         <button class="button" type="submit">Search</button>
       </div>
-      <p id="search-hint" class="hint">Ask the way you'd ask a person, like “online master's programs that start in spring”.</p>
+      <!-- The Lab note sits up here, not under the results, so results arriving in the browser don't move it -->
+      <p class="hint">
+        <span id="search-hint">Ask the way you'd ask a person, like “online master's programs that start in spring”.</span> Search that understands plain language is a Lab experiment. <a class="note-link" href="/lab/search/">How it works</a>
+      </p>
       {typed.length > MAX_QUERY && <p class="hint">Your search was shortened to {MAX_QUERY} characters.</p>}
       {
         personalization && (
@@ -127,8 +130,6 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
         </section>
       )
     }
-
-    <p class="lab-note">Search that understands plain language is a Lab experiment. <a class="note-link" href="/lab/search/">How it works</a></p>
   </div>
   <script is:inline type="application/json" id="search-data" set:html={data} />
 </BaseLayout>
@@ -169,10 +170,14 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
 
   .search-status { margin: 1.5rem 0 0.75rem; font-weight: 600; min-height: 1.6em; }
 
-  /* While the model's results are on their way, a placeholder stands in for the keyword ones */
+  /* While the model's results are on their way, a placeholder stands in for
+     the keyword ones. The keyword results stay in place, unseen, to hold the
+     space the model's results will fill, so what's below them doesn't jump
+     when they arrive. The min-height fits the placeholder when there are few. */
   .loading { display: none; }
-  :global(html.js) .search-results[data-pending] .loading { display: grid; gap: 1rem; padding-block: 0.5rem; }
-  :global(html.js) .search-results[data-pending] .search-output { display: none; }
+  :global(html.js) .search-results[data-pending] { position: relative; min-height: 13rem; }
+  :global(html.js) .search-results[data-pending] .loading { display: grid; gap: 1rem; padding-block: 0.5rem; position: absolute; inset: 0 0 auto; }
+  :global(html.js) .search-results[data-pending] .search-output { visibility: hidden; }
   .loading span { display: block; height: 3.25rem; border-radius: var(--radius-s); background: var(--lichen); }
   .loading span:nth-child(2) { width: 85%; }
   .loading span:nth-child(3) { width: 70%; }
@@ -215,5 +220,4 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
   .examples h2 { font-size: var(--step-1); }
   .examples ul { padding-left: 1.1rem; }
   .examples li { margin-bottom: 0.35rem; }
-  .lab-note { margin-top: 2.5rem; font-size: var(--step--1); color: var(--muted); }
 </style>
