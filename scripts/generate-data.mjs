@@ -431,12 +431,18 @@ function addEvent({ title, date, start, end, endDate = date, ...rest }) {
   });
 }
 
-// Campus tours: first Friday on the Tacoma Bay campus, third Friday in Olympia
+// Days campus is closed (holidays and winter break) in the months tours run
+const CAMPUS_CLOSED = new Set(["2026-11-26", "2026-11-27", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-18", "2027-02-15"]);
+
+// Campus tours: first Friday on the Tacoma Bay campus, third Friday in Olympia.
+// A tour that falls on a closed day moves to the next Friday.
 for (const [year, month] of academicMonths.slice(1, 8)) {
   for (const [n, campus, place] of [[1, "Tacoma Bay campus", "Admissions lobby, Rainier Student Center"], [3, "Olympia campus", "Welcome center, Salish Hall"]]) {
+    let date = nthWeekday(year, month, 5, n);
+    if (CAMPUS_CLOSED.has(date)) date = nthWeekday(year, month, 5, n + 1);
     addEvent({
       title: `Campus tour: ${campus.replace(" campus", "")}`,
-      date: nthWeekday(year, month, 5, n),
+      date,
       start: "10:00",
       end: "11:30",
       category: "Admissions",

@@ -79,11 +79,11 @@ const prompt = `Help me find a program at ${siteConfig.name} using {origin}/llms
           )
         }
         <p class="lede">
-          Explore {programs.length} degrees, minors, and certificates at {siteConfig.name}. Our programs, courses, and student services are also available to AI assistants like Claude and ChatGPT, straight from the source.
+          Find a degree, minor, or certificate that fits you. See what you'd study and how to get started.
         </p>
         <div class="page-actions">
           <a class="button primary" href="/academics/programs/">Browse programs</a>
-          <AskAiMenu prompt={prompt} label="Ask your AI about Cascadia State" />
+          <AskAiMenu prompt={prompt} label="Ask your AI" />
         </div>
       </div>
       <div class="hero-photo">
@@ -195,7 +195,8 @@ const prompt = `Help me find a program at ${siteConfig.name} using {origin}/llms
   .hero-text { padding-bottom: clamp(1rem, 4vw, 3.5rem); }
   h1 { font-size: clamp(2.75rem, 6.5vw, 4.75rem); line-height: 1.02; max-width: 14ch; margin-bottom: 0.3em; }
   .hero .lede { color: var(--basalt); max-width: 36rem; }
-  .hero-photo { position: relative; aspect-ratio: 4 / 3; margin-bottom: -3rem; border-radius: var(--radius-s); overflow: hidden; background: var(--mist); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
+  /* Narrow screens: a wide crop, so the finder below isn't pushed far down */
+  .hero-photo { position: relative; aspect-ratio: 16 / 9; margin-bottom: -3rem; border-radius: var(--radius-s); overflow: hidden; background: var(--mist); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
   /* Wide screens: the photo runs the full height of the text, from the headline down */
   @media (min-width: 56rem) { .hero-photo { align-self: stretch; aspect-ratio: auto; min-height: 26rem; margin-top: 0.5rem; } }
   .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

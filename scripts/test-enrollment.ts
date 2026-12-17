@@ -64,12 +64,20 @@ check(officesFor("Undergraduate", "Returning adult").some((o) => o.service === "
 
 // The events from before targeting, unchanged except for their new levels and
 // student_types. If you change an existing event on purpose, update this hash.
+// (Updated when the Tacoma Bay tour on New Year's Day moved to January 8.)
 const NEW_TITLES = new Set(["International Student Admissions Webinar", "Transfer Credit Drop-in", "Returning to College: Information Session for Adult Learners", "First-Year Admissions Q&A", "Graduate Funding and Assistantships Webinar", "Registration Help Drop-in"]);
 const original = events
   .filter((e) => !NEW_TITLES.has(e.title))
   .map(({ levels, student_types, ...rest }) => rest)
   .sort((a, b) => a.id.localeCompare(b.id));
-check(original.length === 64 && createHash("sha256").update(JSON.stringify(original)).digest("hex").startsWith("e623052554093d85"), "existing events are unchanged by targeting");
+check(original.length === 64 && createHash("sha256").update(JSON.stringify(original)).digest("hex").startsWith("32e8d87677f2f3e3"), "existing events are unchanged by targeting");
+
+// Campus tours run on Fridays, never on a day campus is closed (the same days
+// as CAMPUS_CLOSED in scripts/generate-data.mjs)
+const CLOSED = ["2026-11-26", "2026-11-27", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-18", "2027-02-15"];
+const tours = events.filter((e) => e.title.startsWith("Campus tour:"));
+check(tours.length === 14 && tours.every((e) => new Date(e.start.slice(0, 10) + "T12:00:00Z").getUTCDay() === 5), "campus tours: 14, all on Fridays");
+check(tours.every((e) => !CLOSED.includes(e.start.slice(0, 10))), "campus tours: none on a day campus is closed");
 for (const [level, type] of levelTypes) {
   if (!events.some((e) => appliesTo(e, level, type) && e.student_types)) throw new Error(`no targeted events for ${type} (${level})`);
 }

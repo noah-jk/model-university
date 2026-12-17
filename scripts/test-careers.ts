@@ -25,7 +25,7 @@ const BEFORE_CAREERS: Record<string, string> = {
   courses: "733fcdc778a0d312",
   services: "5181a262a82e0ecc",
   faculty: "b543a0e72533269e",
-  events: "15a7198082be8d30",
+  events: "61501674949587c4", // updated when the New Year's Day campus tour moved to January 8
 };
 const hashOf = (name: string) => createHash("sha256").update(readFileSync(new URL(`../content/generated/${name}.json`, import.meta.url))).digest("hex").slice(0, 16);
 check(Object.entries(BEFORE_CAREERS).every(([name, hash]) => hashOf(name) === hash), "adding careers changed no other generated data");
