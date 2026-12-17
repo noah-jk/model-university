@@ -16,8 +16,11 @@ interface Props {
   headingLevel?: 2 | 3;
   // The homepage hides its continue state while the next-step tile shows the plan's next step
   hideWhenContinuing?: boolean;
+  // In the page's flow rather than a boxed panel: no background, full width,
+  // words on the left and the action on the right (the homepage)
+  open?: boolean;
 }
-const { id, headingLevel = 2, hideWhenContinuing = false } = Astro.props;
+const { id, headingLevel = 2, hideWhenContinuing = false, open = false } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 const copy = panelCopy(id);
 const titleId = `handoff-${id}-title`;
@@ -27,7 +30,7 @@ const types = [...new Set(STUDENT_LEVELS.flatMap((l) => STUDENT_TYPES[l] as read
 
 {
   siteConfig.features.workbench && (
-    <section class="handoff needs-js" data-handoff={id} data-state="start" data-hide-continuing={hideWhenContinuing || undefined} aria-labelledby={titleId}>
+    <section class:list={["handoff", "needs-js", { open }]} data-reveal={open || undefined} data-handoff={id} data-state="start" data-hide-continuing={hideWhenContinuing || undefined} aria-labelledby={titleId}>
       <Heading id={titleId} class="handoff-title" tabindex="-1" data-handoff-heading>
         {copy.heading}
       </Heading>
@@ -75,6 +78,15 @@ const types = [...new Set(STUDENT_LEVELS.flatMap((l) => STUDENT_TYPES[l] as read
 <style>
   .handoff { margin-block: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 6px solid var(--fir); border-radius: var(--radius-s); background: var(--paper); max-width: 52rem; }
   .handoff[hidden] { display: none; }
+  /* Open: a row in the page's flow, under a rule, with no box around it */
+  .handoff.open { display: grid; gap: 0.25rem 3rem; max-width: none; margin-block: 0 4rem; padding: 1.5rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  @media (min-width: 48rem) {
+    .handoff.open { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title actions" "text actions"; align-items: center; }
+    .open .handoff-title { grid-area: title; }
+    .open .handoff-text { grid-area: text; margin: 0; }
+    .open .handoff-actions { grid-area: actions; justify-content: flex-end; }
+  }
+  .open .handoff-title { font-size: var(--step-2); }
   .handoff-title { margin: 0 0 0.35rem; font-size: var(--step-1); }
   .handoff-title:focus { outline: none; }
   .handoff-title:focus-visible { outline: 3px solid var(--focus); }
