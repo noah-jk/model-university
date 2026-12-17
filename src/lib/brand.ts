@@ -55,6 +55,7 @@ export const PAIRS: { fg: string; bg: string; min: number; use: string }[] = [
   { fg: "on-dark", bg: "fir-deep", min: 3, use: "Focus ring and current-page mark in the footer" },
   { fg: "on-dark", bg: "forest", min: 3, use: "Focus ring and current-page mark in the header and on green callouts" },
   { fg: "forest", bg: "on-dark", min: 4.5, use: "Count badge and next-step icon" },
+  { fg: "forest", bg: "on-forest-muted", min: 4.5, use: "Light button on green, on hover" },
   { fg: "on-sun", bg: "sun", min: 4.5, use: "Primary (yellow) button text" },
   { fg: "on-sun", bg: "sun-deep", min: 4.5, use: "Primary button on hover" },
   { fg: "salmonberry", bg: "paper", min: 4.5, use: "Error messages on cards" },

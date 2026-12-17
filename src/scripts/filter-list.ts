@@ -37,7 +37,7 @@ document.querySelectorAll<HTMLFormElement>("[data-filter-form]").forEach((form) 
     e.preventDefault();
     apply();
   });
-  // A search passed in the address (?q=nurse, as the home page's Discover band
+  // A search passed in the address (?q=nurse, as the home page's Explore programs box
   // sends without JavaScript) fills the search box
   const q = new URLSearchParams(location.search).get("q");
   const search = form.elements.namedItem("q");

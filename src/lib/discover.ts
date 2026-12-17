@@ -1,4 +1,4 @@
-// The home page's Discover band (#74): the careers its "Career" field
+// The home page's program finder (ExploreFinder.astro, from #74): the careers its "Career" field
 // suggests as people type, and the services its "I need help with" list
 // offers. Shared by the page and its tests. No DOM code.
 

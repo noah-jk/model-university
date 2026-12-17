@@ -1,4 +1,4 @@
-// The home page's Discover band (#74). "Career" suggests careers as people
+// The home page's "Explore programs" finder (src/components/ExploreFinder.astro). "Career" suggests careers as people
 // type (combobox.ts); "I need help with" lists student services. Go opens
 // the picked career's page, or else the picked service's page. Something
 // typed but not picked opens the careers list filtered by it, which is also
