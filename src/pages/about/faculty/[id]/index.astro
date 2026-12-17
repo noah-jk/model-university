@@ -36,7 +36,7 @@ const upcoming = eventsAbout("faculty", f.id).filter((e) => !hasEnded(e));
       <h2>About</h2>
       <p>{f.bio}</p>
 
-      <h2>Research interests</h2>
+      <h2>Research Interests</h2>
       <ul>{f.research_interests.map((r) => <li>{r}</li>)}</ul>
 
       <h2>Courses</h2>
@@ -51,7 +51,7 @@ const upcoming = eventsAbout("faculty", f.id).filter((e) => !hasEnded(e));
       {
         upcoming.length > 0 && (
           <section aria-labelledby="events-title">
-            <h2 id="events-title">Upcoming events</h2>
+            <h2 id="events-title">Upcoming Events</h2>
             <EventList events={upcoming} upcomingOnly />
           </section>
         )

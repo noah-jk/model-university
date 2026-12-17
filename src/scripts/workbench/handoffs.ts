@@ -12,6 +12,7 @@ import { workbench } from "../../lib/workbench/store.ts";
 import { WORKBENCH_LABEL, WORKBENCH_PATH } from "../../lib/workbench/types.ts";
 import { loadSession } from "../personalize.ts";
 import { pathState, signalsFrom } from "./path-state.ts";
+import { titleCase } from "../../lib/format.ts";
 
 // Handoffs that show a date need the calendar (in /data/enrollment.json);
 // only they download it, once, and the browser caches it
@@ -44,7 +45,7 @@ function renderPanels(summary = pathSummary()) {
     const id = panel.dataset.handoff as PanelId;
     const copy = panelCopy(id, summary);
     panel.dataset.state = summary.ready ? "continue" : "start";
-    panel.querySelector("[data-handoff-heading]")!.textContent = copy.heading;
+    panel.querySelector("[data-handoff-heading]")!.textContent = titleCase(copy.heading);
     panel.querySelector("[data-handoff-text]")!.textContent = copy.text;
     const action = panel.querySelector<HTMLAnchorElement>("[data-handoff-action]")!;
     action.textContent = copy.action.label;

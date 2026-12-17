@@ -12,6 +12,7 @@ import { calendarEntry, calendarFor, officesFor, stepsFor, upcomingCalendarTerms
 import { getPage } from "../lib/pages.ts";
 import { pagePath } from "../lib/urls.ts";
 import type { EnrollmentStep } from "../lib/schemas.ts";
+import { titleCase } from "../lib/format.ts";
 
 interface Props {
   slug: string;
@@ -73,7 +74,7 @@ const typeLabel = (g: { type: string; level: string }) => (g.type === "Internati
         const rows = dateRows(group.level, group.type);
         return (
           <section class="group" aria-labelledby={`${id}-title`}>
-            <h2 id={`${id}-title`}>{group.heading ?? "Your steps"}</h2>
+            <h2 id={`${id}-title`}>{titleCase(group.heading ?? "Your steps")}</h2>
             <ol class="steps">
               {stepsFor(group.level, group.type).map((step) => {
                 const office = step.office && serviceNamed(step.office);
@@ -123,7 +124,7 @@ const typeLabel = (g: { type: string; level: string }) => (g.type === "Internati
     }
 
     <section class="offices" aria-labelledby="offices-title">
-      <h2 id="offices-title">Offices that can help</h2>
+      <h2 id="offices-title">Offices That Can Help</h2>
       <ul>
         {
           offices.map((o) => {

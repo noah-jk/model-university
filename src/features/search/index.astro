@@ -85,7 +85,7 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
           data-ai-summary
           data-suggested-for={suggested ? query : undefined}
         >
-          <h2 id="ai-summary-title">AI summary</h2>
+          <h2 id="ai-summary-title">AI Summary</h2>
           <p class="summary-text" data-summary-text>
             {suggested ? suggested.text : "Writing a summary…"}
           </p>
@@ -119,7 +119,7 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
     {
       !query && (
         <section class="examples" aria-labelledby="examples-title">
-          <h2 id="examples-title">Try one of these</h2>
+          <h2 id="examples-title">Try One of These</h2>
           <ul>
             {EXAMPLES.map((q) => (
               <li>

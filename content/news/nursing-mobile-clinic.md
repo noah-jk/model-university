@@ -1,5 +1,5 @@
 ---
-title: Nursing students staff new mobile clinic in rural Pierce County
+title: Nursing Students Staff New Mobile Clinic in Rural Pierce County
 date: 2026-09-17
 summary: A partnership with a regional health system puts senior nursing students on a mobile clinic serving communities without a nearby hospital.
 author: College of Health & Human Services

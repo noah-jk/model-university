@@ -27,11 +27,11 @@ const byLevel = PROGRAM_LEVELS.map((level) => ({ level, programs: programs.filte
 const related = relatedCareers(c);
 const most = Math.max(...c.postings.map((p) => p.count));
 const skillGroups = [
-  { type: "specialized", title: "Specialized skills" },
-  { type: "software", title: "Software and tools" },
-  { type: "common", title: "Everyday skills" },
+  { type: "specialized", title: "Specialized Skills" },
+  { type: "software", title: "Software and Tools" },
+  { type: "common", title: "Everyday Skills" },
 ].map((g) => ({ ...g, skills: c.skills.filter((s) => s.type === g.type) })).filter((g) => g.skills.length);
-const LEVEL_HEADINGS: Record<string, string> = { "Bachelor's": "Bachelor's degrees", "Master's": "Master's degrees", Doctorate: "Doctorates", Certificate: "Graduate certificates", Minor: "Minors" };
+const LEVEL_HEADINGS: Record<string, string> = { "Bachelor's": "Bachelor's Degrees", "Master's": "Master's Degrees", Doctorate: "Doctorates", Certificate: "Graduate Certificates", Minor: "Minors" };
 ---
 
 <BaseLayout title={c.name} description={`${c.summary} Pay, outlook, and the ${siteConfig.shortName} programs that lead there.`} page={pageMeta.career(c)}>
@@ -44,10 +44,10 @@ const LEVEL_HEADINGS: Record<string, string> = { "Bachelor's": "Bachelor's degre
     {c.titles.length > 0 && <p class="also">Also called {listText(c.titles.map(lower), "or")}. Typical education: {c.education.toLowerCase()}.</p>}
 
     <section aria-labelledby="outlook-title">
-      <h2 id="outlook-title">Pay and outlook in {c.region}</h2>
+      <h2 id="outlook-title">Pay and Outlook in {c.region}</h2>
       <CareerNumbers career={c} />
 
-      <h3>Job postings over the last year</h3>
+      <h3>Job Postings Over the Last Year</h3>
       <p>{postingsTrend(c)} About {c.employment.toLocaleString("en-US")} people work in this role in {c.region}.</p>
       <div class="postings" aria-hidden="true">
         {
@@ -75,7 +75,7 @@ const LEVEL_HEADINGS: Record<string, string> = { "Bachelor's": "Bachelor's degre
     </section>
 
     <section aria-labelledby="skills-title">
-      <h2 id="skills-title">Skills employers look for</h2>
+      <h2 id="skills-title">Skills Employers Look For</h2>
       <div class="skill-groups">
         {
           skillGroups.map((g) => (
@@ -86,12 +86,12 @@ const LEVEL_HEADINGS: Record<string, string> = { "Bachelor's": "Bachelor's degre
           ))
         }
       </div>
-      <h3>Where people in this role work</h3>
+      <h3>Where People in This Role Work</h3>
       <ul class="employers">{c.employers.map((e) => <li>{e}</li>)}</ul>
     </section>
 
     <section aria-labelledby="programs-title">
-      <h2 id="programs-title">Programs that lead here</h2>
+      <h2 id="programs-title">Programs That Lead Here</h2>
       <p>{siteConfig.shortName} programs in {listText(fields)} prepare you for this work.</p>
       {
         byLevel.map((g) => (
@@ -115,7 +115,7 @@ const LEVEL_HEADINGS: Record<string, string> = { "Bachelor's": "Bachelor's degre
     {
       related.length > 0 && (
         <section aria-labelledby="related-title">
-          <h2 id="related-title">Related careers</h2>
+          <h2 id="related-title">Related Careers</h2>
           <ul class="related">
             {related.map((r) => (
               <li>

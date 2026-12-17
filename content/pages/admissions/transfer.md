@@ -1,6 +1,6 @@
 ---
 slug: admissions/transfer
-title: Transfer students
+title: Transfer Students
 description: Steps, dates, and help for students transferring to Cascadia State from another college, or coming back to finish a degree.
 ---
 

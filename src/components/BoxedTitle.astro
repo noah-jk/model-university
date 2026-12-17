@@ -3,10 +3,12 @@
 // program and career heroes. It's the real heading, so it's real text. Long
 // names step down a size, decided here from the length, so the size never
 // changes after the page is drawn.
+import { titleCase } from "../lib/format.ts";
+
 interface Props {
   text: string;
 }
-const { text } = Astro.props;
+const text = titleCase(Astro.props.text);
 const size = text.length > 44 ? "long" : text.length > 26 ? "medium" : "short";
 ---
 

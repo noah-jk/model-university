@@ -3,9 +3,9 @@
 // pages: Washington median salary (with the national figure), ten-year growth,
 // openings a year, and a bar from the 10th to the 90th percentile with the
 // middle half shaded. The bar is a picture of the sentence under it.
-import { growthText, lower, payPosition } from "../../lib/careers-page.ts";
+import { growthText, payPosition } from "../../lib/careers-page.ts";
 import type { Career } from "../../lib/catalog.ts";
-import { usd } from "../../lib/format.ts";
+import { titleCase, usd } from "../../lib/format.ts";
 
 interface Props {
   career: Career;
@@ -33,7 +33,7 @@ const wa = career.wages.washington;
   </div>
 </dl>
 
-<Heading class="pay-title">Pay range: {lower(career.name)}</Heading>
+<Heading class="pay-title">Pay Range: {titleCase(career.name)}</Heading>
 <div class="range" aria-hidden="true">
   <span class="middle" style={`left: ${payPosition(career, wa.p25)}; width: calc(${payPosition(career, wa.p75)} - ${payPosition(career, wa.p25)})`}></span>
   <span class="median" style={`left: ${payPosition(career, wa.median)}`}></span>

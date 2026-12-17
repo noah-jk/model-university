@@ -12,6 +12,7 @@
 import siteConfig from "../../../site.config.ts";
 import type { JourneyStep } from "../../lib/personalization-settings.ts";
 import { WORKBENCH_LABEL, WORKBENCH_PATH } from "../../lib/workbench/types.ts";
+import { titleCase } from "../../lib/format.ts";
 
 interface Props {
   id: string;
@@ -31,7 +32,7 @@ const yourPath = siteConfig.features.workbench;
 
 <div class:list={["journey-form", { compact }]} id={id}>
   <form class="needs-js" data-journey-form={kind} novalidate aria-labelledby={`${id}-title`}>
-    <Heading id={`${id}-title`}>{heading}</Heading>
+    <Heading id={`${id}-title`}>{titleCase(heading)}</Heading>
     {
       steps && (
         <p class="step-count" tabindex="-1" data-step-count data-step-names={JSON.stringify(steps)}>

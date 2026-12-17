@@ -17,17 +17,17 @@ const upcoming = events.filter((e) => e.category === "Admissions" && !hasEnded(e
 // Request information and visiting are here rather than at the top, which keeps
 // one action (Apply) above the fold (#27)
 const paths = [
-  { href: "/admissions/apply/", title: "How to apply", text: "Steps and deadlines for first-year, transfer, and graduate students." },
-  { href: JOURNEY.find((j) => j.step === "requestInfo")!.href, title: "Request information", text: "Tell us what interests you, and an admissions counselor will send details and next steps." },
-  { href: "/admissions/tuition-and-aid/", title: "Tuition and aid", text: "What it costs, and the grants, scholarships, and work-study that help." },
-  { href: "/admissions/visit/", title: "Visit campus", text: "Tours, open houses, and online information sessions." },
-  { href: "/academics/programs/", title: "Find a program", text: "Search every degree, minor, and certificate." },
+  { href: "/admissions/apply/", title: "How to Apply", text: "Steps and deadlines for first-year, transfer, and graduate students." },
+  { href: JOURNEY.find((j) => j.step === "requestInfo")!.href, title: "Request Information", text: "Tell us what interests you, and an admissions counselor will send details and next steps." },
+  { href: "/admissions/tuition-and-aid/", title: "Tuition and Aid", text: "What it costs, and the grants, scholarships, and work-study that help." },
+  { href: "/admissions/visit/", title: "Visit Campus", text: "Tours, open houses, and online information sessions." },
+  { href: "/academics/programs/", title: "Find a Program", text: "Search every degree, minor, and certificate." },
 ];
 // Admissions pages for particular students, with their steps and dates
 const audiences = [
-  { href: "/admissions/transfer/", title: "Transfer students", text: "Bringing credits from another college, or coming back to finish." },
-  { href: "/admissions/international/", title: "International students", text: "English scores, financial documents, your I-20, and your visa." },
-  { href: "/admissions/graduate/", title: "Graduate students", text: "Master's, doctoral, and certificate programs, and funding." },
+  { href: "/admissions/transfer/", title: "Transfer Students", text: "Bringing credits from another college, or coming back to finish." },
+  { href: "/admissions/international/", title: "International Students", text: "English scores, financial documents, your I-20, and your visa." },
+  { href: "/admissions/graduate/", title: "Graduate Students", text: "Master's, doctoral, and certificate programs, and funding." },
 ];
 const deadlines = [
   ["Fall", "March 1"],
@@ -65,7 +65,7 @@ const prompt = `I'm thinking about applying to ${siteConfig.name}. Use {origin}/
       </ul>
 
       <section aria-labelledby="audiences-title">
-        <h2 id="audiences-title">Steps for your situation</h2>
+        <h2 id="audiences-title">Steps for Your Situation</h2>
         <ul class="paths audiences">
           {
             audiences.map((a) => (
@@ -79,14 +79,14 @@ const prompt = `I'm thinking about applying to ${siteConfig.name}. Use {origin}/
       </section>
 
       <section aria-labelledby="events-title">
-        <h2 id="events-title">Upcoming admissions events</h2>
+        <h2 id="events-title">Upcoming Admissions Events</h2>
         <EventList events={upcoming} upcomingOnly limit={4} />
         <p><a href="/about/events/">All events</a></p>
       </section>
     </article>
 
     <aside class="panel deadlines" aria-labelledby="deadlines-title">
-      <h2 id="deadlines-title">First-year deadlines</h2>
+      <h2 id="deadlines-title">First-Year Deadlines</h2>
       <table>
         <caption class="visually-hidden">Application deadlines by start term</caption>
         <thead><tr><th scope="col">Start term</th><th scope="col">Apply by</th></tr></thead>

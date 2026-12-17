@@ -66,7 +66,7 @@ function renderChips(r: SearchResponse) {
 function renderAnswer(r: SearchResponse) {
   if (!r.answer) return "";
   return `<section class="answer" aria-labelledby="answer-title">
-  <h2 id="answer-title">Quick answer</h2>
+  <h2 id="answer-title">Quick Answer</h2>
   <p>${esc(r.answer.text)}</p>
   <p class="answer-source">Source: <a href="${esc(r.answer.source.url)}">${esc(r.answer.source.title)}</a></p>
 </section>`;
@@ -86,7 +86,7 @@ function renderGroups(r: SearchResponse) {
 function renderEmpty(r: SearchResponse) {
   const allDropped = r.drop.length > 0 && !r.interpreted.length;
   return `<div class="empty">
-  <h2 tabindex="-1">${allDropped ? "No filters left" : `No results for “${esc(r.query)}”`}</h2>
+  <h2 tabindex="-1">${allDropped ? "No Filters Left" : `No Results for “${esc(r.query)}”`}</h2>
   <p>${allDropped ? `<a href="${esc(searchHref(r.query))}">Search again for “${esc(r.query)}”</a>, or try one of these:` : "Try fewer words, or one of these:"}</p>
   <ul>${EXAMPLES.map((q) => `<li><a href="${esc(searchHref(q))}">${esc(q)}</a></li>`).join("")}</ul>
 </div>`;

@@ -6,7 +6,7 @@ description: The colors, type, buttons, and textures the site is built from, sho
 
 The look borrows from outdoor gear more than from campus brochures: a deep green, sage, and off-white, with yellow kept for the one thing to do next. Headlines are Young Serif, text is Roboto, and buttons and small labels are Roboto Condensed in capitals. Textures (topographic lines, halftone foliage, and an uneven dot field) add grain without competing with the words.
 
-## How to use it
+## How to Use It
 
 - **One yellow action per view.** It's the primary button: "Request information", "Start here". Everything else is green or an outline.
 - **Yellow is for the primary button only.** It isn't an accent: current-page marks, focus rings, icons, and badges use the greens and off-white. It's also too light to read on the page, so it only ever sits behind dark text.

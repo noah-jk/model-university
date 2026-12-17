@@ -25,7 +25,7 @@ const inputTokens = Math.round((systemPrompt().length + JSON.stringify(toolSpecs
     {
       enabled ? (
         <section class="panel try" aria-labelledby="try-title">
-          <h2 id="try-title">Try it</h2>
+          <h2 id="try-title">Try It</h2>
           <ul>
             {EXAMPLES.map((q) => (
               <li>
@@ -44,7 +44,7 @@ const inputTokens = Math.round((systemPrompt().length + JSON.stringify(toolSpecs
 
     <Content />
 
-    <h2>This site's model and tier</h2>
+    <h2>This Site's Model and Tier</h2>
     <p>
       This site uses <code>{model}</code> on Gemini's <strong>{tier} tier</strong>.{" "}
       {
@@ -54,7 +54,7 @@ const inputTokens = Math.round((systemPrompt().length + JSON.stringify(toolSpecs
       }
     </p>
 
-    <h2>What it costs</h2>
+    <h2>What It Costs</h2>
     <p>
       Each search is one request to the model: about {inputTokens.toLocaleString("en-US")} tokens in (mostly the instructions and tools) and a few hundred out: the searches it picks, plus its brief thinking, which is billed as output. On
       the free tier that costs nothing. At Gemini 3.8 Flash's paid rates as of October 2026 ($0.75 per million tokens in, $3.75 per million out), it's about

@@ -1,5 +1,5 @@
 ---
-title: Fall enrollment includes record number of first-generation students
+title: Fall Enrollment Includes Record Number of First-Generation Students
 date: 2026-10-01
 summary: More than four in ten new students are the first in their families to attend college, the highest share in the university's history.
 author: Office of University Communications

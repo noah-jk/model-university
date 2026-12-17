@@ -22,7 +22,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2026-10-02",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2026-10-02T10:00:00-07:00",
     "end": "2026-10-02T11:30:00-07:00",
     "registration_required": true,
@@ -127,7 +127,7 @@
   },
   {
     "id": "campus-tour-olympia-2026-10-16",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2026-10-16T10:00:00-07:00",
     "end": "2026-10-16T11:30:00-07:00",
     "registration_required": true,
@@ -359,7 +359,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2026-11-06",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2026-11-06T10:00:00-08:00",
     "end": "2026-11-06T11:30:00-08:00",
     "registration_required": true,
@@ -379,7 +379,7 @@
   },
   {
     "id": "registration-help-drop-in-2026-11-10",
-    "title": "Registration Help Drop-in",
+    "title": "Registration Help Drop-In",
     "start": "2026-11-10T11:00:00-08:00",
     "end": "2026-11-10T13:00:00-08:00",
     "registration_required": false,
@@ -617,7 +617,7 @@
   },
   {
     "id": "living-with-the-cascadia-subduction-zone-2026-11-18",
-    "title": "Living with the Cascadia Subduction Zone",
+    "title": "Living With the Cascadia Subduction Zone",
     "start": "2026-11-18T18:30:00-08:00",
     "end": "2026-11-18T20:00:00-08:00",
     "registration_required": false,
@@ -641,7 +641,7 @@
   },
   {
     "id": "campus-tour-olympia-2026-11-20",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2026-11-20T10:00:00-08:00",
     "end": "2026-11-20T11:30:00-08:00",
     "registration_required": true,
@@ -707,7 +707,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2026-12-04",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2026-12-04T10:00:00-08:00",
     "end": "2026-12-04T11:30:00-08:00",
     "registration_required": true,
@@ -772,7 +772,7 @@
   },
   {
     "id": "campus-tour-olympia-2026-12-18",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2026-12-18T10:00:00-08:00",
     "end": "2026-12-18T11:30:00-08:00",
     "registration_required": true,
@@ -792,7 +792,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2027-01-08",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2027-01-08T10:00:00-08:00",
     "end": "2027-01-08T11:30:00-08:00",
     "registration_required": true,
@@ -882,7 +882,7 @@
   },
   {
     "id": "campus-tour-olympia-2027-01-15",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2027-01-15T10:00:00-08:00",
     "end": "2027-01-15T11:30:00-08:00",
     "registration_required": true,
@@ -950,7 +950,7 @@
   },
   {
     "id": "transfer-credit-drop-in-2027-01-27",
-    "title": "Transfer Credit Drop-in",
+    "title": "Transfer Credit Drop-In",
     "start": "2027-01-27T15:00:00-08:00",
     "end": "2027-01-27T17:00:00-08:00",
     "registration_required": false,
@@ -1089,7 +1089,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2027-02-05",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2027-02-05T10:00:00-08:00",
     "end": "2027-02-05T11:30:00-08:00",
     "registration_required": true,
@@ -1327,7 +1327,7 @@
   },
   {
     "id": "registration-help-drop-in-2027-02-17",
-    "title": "Registration Help Drop-in",
+    "title": "Registration Help Drop-In",
     "start": "2027-02-17T11:00:00-08:00",
     "end": "2027-02-17T13:00:00-08:00",
     "registration_required": false,
@@ -1375,7 +1375,7 @@
   },
   {
     "id": "campus-tour-olympia-2027-02-19",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2027-02-19T10:00:00-08:00",
     "end": "2027-02-19T11:30:00-08:00",
     "registration_required": true,
@@ -1440,7 +1440,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2027-03-05",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2027-03-05T10:00:00-08:00",
     "end": "2027-03-05T11:30:00-08:00",
     "registration_required": true,
@@ -1530,7 +1530,7 @@
   },
   {
     "id": "campus-tour-olympia-2027-03-19",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2027-03-19T10:00:00-07:00",
     "end": "2027-03-19T11:30:00-07:00",
     "registration_required": true,
@@ -1550,7 +1550,7 @@
   },
   {
     "id": "campus-tour-tacoma-bay-2027-04-02",
-    "title": "Campus tour: Tacoma Bay",
+    "title": "Campus Tour: Tacoma Bay",
     "start": "2027-04-02T10:00:00-07:00",
     "end": "2027-04-02T11:30:00-07:00",
     "registration_required": true,
@@ -1633,7 +1633,7 @@
   },
   {
     "id": "campus-tour-olympia-2027-04-16",
-    "title": "Campus tour: Olympia",
+    "title": "Campus Tour: Olympia",
     "start": "2027-04-16T10:00:00-07:00",
     "end": "2027-04-16T11:30:00-07:00",
     "registration_required": true,
@@ -1675,7 +1675,7 @@
   },
   {
     "id": "transfer-credit-drop-in-2027-04-21",
-    "title": "Transfer Credit Drop-in",
+    "title": "Transfer Credit Drop-In",
     "start": "2027-04-21T15:00:00-07:00",
     "end": "2027-04-21T17:00:00-07:00",
     "registration_required": false,
@@ -1769,7 +1769,7 @@
   },
   {
     "id": "registration-help-drop-in-2027-05-18",
-    "title": "Registration Help Drop-in",
+    "title": "Registration Help Drop-In",
     "start": "2027-05-18T11:00:00-07:00",
     "end": "2027-05-18T13:00:00-07:00",
     "registration_required": false,

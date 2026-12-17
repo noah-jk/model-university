@@ -1,5 +1,5 @@
 ---
-title: Data science students help the city rethink bus routes
+title: Data Science Students Help the City Rethink Bus Routes
 date: 2026-09-23
 summary: A capstone team analyzed three years of ridership data to recommend changes to routes serving students and shift workers.
 author: College of Engineering & Computing

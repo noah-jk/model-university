@@ -5,7 +5,7 @@
 import CareerNumbers from "../careers/CareerNumbers.astro";
 import { growthText, lower } from "../../lib/careers-page.ts";
 import { careersForProgram, departmentOf } from "../../lib/catalog.ts";
-import { listText, usd } from "../../lib/format.ts";
+import { listText, titleCase, usd } from "../../lib/format.ts";
 import { pagePath } from "../../lib/urls.ts";
 import type { Program } from "../../lib/schemas.ts";
 
@@ -24,13 +24,13 @@ const employers = [...new Set(careers.flatMap((c) => c.employers))].slice(0, 6);
 ---
 
 <section class="careers" aria-labelledby="careers-title">
-  <h2 id="careers-title">{heading}</h2>
+  <h2 id="careers-title">{titleCase(heading)}</h2>
   <p>{`${supports ? `${field} can support roles` : "Graduates go on to roles"} like ${listText(careers.map((c) => lower(c.name)).slice(0, 3))}.`}</p>
 
   <p class="top-career">Top career: <strong>{top.name}</strong></p>
   <CareerNumbers career={top} />
 
-  <h3>Careers {supports ? "it can support" : "this program leads to"}</h3>
+  <h3>Careers {supports ? "It Can Support" : "This Program Leads To"}</h3>
   <ul class="career-cards">
     {
       careers.map((c) => (
@@ -48,10 +48,10 @@ const employers = [...new Set(careers.flatMap((c) => c.employers))].slice(0, 6);
     }
   </ul>
 
-  <h3>Skills employers look for</h3>
+  <h3>Skills Employers Look For</h3>
   <ul class="skills">{skills.map((s) => <li>{s.name}</li>)}</ul>
 
-  <h3>Where people in these roles work</h3>
+  <h3>Where People in These Roles Work</h3>
   <ul class="employers">{employers.map((e) => <li>{e}</li>)}</ul>
 
   <p class="source">Labor market data, {top.region}, {top.vintage}.</p>
