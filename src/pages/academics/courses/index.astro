@@ -4,6 +4,7 @@
 import { getCollection } from "astro:content";
 import siteConfig from "../../../../site.config.ts";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 import AskAiMenu from "../../../components/AskAiMenu.astro";
 import { collegeOf, coursesInDepartment } from "../../../lib/catalog.ts";
 import { subjectPath } from "../../../lib/urls.ts";
@@ -16,11 +17,11 @@ const prompt = `Help me plan courses at ${siteConfig.name} using {origin}/llms.t
 ---
 
 <BaseLayout title="Course catalog" description={`Every course offered at ${siteConfig.name}, by subject.`}>
-  <div class="page-intro">
+  <PageHeader>
     <h1>Course Catalog</h1>
     <p>{courses.length.toLocaleString("en-US")} courses across {departments.length} subjects.</p>
     <AskAiMenu prompt={prompt} label="Explore courses with AI" />
-  </div>
+  </PageHeader>
 
   <form id="course-jump" class="finder needs-js" data-codes={codes.join(",")} aria-label="Go to a course">
     <div class="field">

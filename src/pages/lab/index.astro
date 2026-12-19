@@ -1,6 +1,7 @@
 ---
 import siteConfig from "../../../site.config.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import { getPage } from "../../lib/pages.ts";
 import { WORKBENCH_LABEL } from "../../lib/workbench/types.ts";
 
@@ -42,9 +43,11 @@ const experiments = [
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <article class="prose">
+  <PageHeader>
     <h1>{page.title}</h1>
     <p class="lede">{page.description}</p>
+  </PageHeader>
+  <article class="prose">
     <Content />
   </article>
   <ul class="experiments">

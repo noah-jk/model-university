@@ -8,6 +8,7 @@ export const prerender = false;
 
 import siteConfig from "../../../site.config.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import { PROFILE_KEY } from "../../lib/personalization-settings.ts";
 import { EXAMPLES, renderResults, searchHref, statusText } from "../../lib/search/render.ts";
 import { MAX_QUERY, search } from "../../lib/search/search.ts";
@@ -32,40 +33,42 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout title={query ? `Search: ${query}` : "Search"} description={`Search programs, courses, careers, faculty, events, student services, and news at ${siteConfig.name}, in your own words.`}>
-  <div class="search-page">
+  <PageHeader overlap>
     <h1>Search</h1>
-    <form class="search-form panel" method="get" action="/search/" role="search" data-search-form>
-      <label for="search-q">Search programs, courses, careers, people, events, services, and news</label>
-      <div class="field-row">
-        <input id="search-q" name="q" type="search" value={query} maxlength={MAX_QUERY} autocomplete="off" aria-describedby="search-hint" />
-        <button class="button" type="submit">Search</button>
-      </div>
-      <!-- The Lab note sits up here, not under the results, so results arriving in the browser don't move it -->
-      <p class="hint">
-        <span id="search-hint">Ask the way you'd ask a person, like “online master's programs that start in spring”.</span> Search that understands plain language is a Lab experiment. <a class="note-link" href="/lab/search/">How it works</a>
-      </p>
-      {typed.length > MAX_QUERY && <p class="hint">Your search was shortened to {MAX_QUERY} characters.</p>}
-      {
-        personalization && (
-          <div class="use-profile" data-use-profile hidden>
-            <input type="checkbox" id="use-profile" aria-describedby="use-profile-hint" />
-            <label for="use-profile">Use what I've browsed</label>
-            <p id="use-profile-hint" class="hint" />
-          </div>
-        )
-      }
-      {
-        personalization && (
-          <script is:inline define:vars={{ profileKey: PROFILE_KEY }}>
-            // Offer "Use what I've browsed" only once this tab has browsing to use. Shown before the page is drawn, so nothing shifts.
-            try {
-              if (JSON.parse(sessionStorage.getItem(profileKey) ?? "null")?.views?.length) document.querySelector("[data-use-profile]").hidden = false;
-            } catch {}
-          </script>
-        )
-      }
-    </form>
+  </PageHeader>
+  <form class="search-form panel" method="get" action="/search/" role="search" data-search-form>
+    <label for="search-q">Search programs, courses, careers, people, events, services, and news</label>
+    <div class="field-row">
+      <input id="search-q" name="q" type="search" value={query} maxlength={MAX_QUERY} autocomplete="off" aria-describedby="search-hint" />
+      <button class="button" type="submit">Search</button>
+    </div>
+    <!-- The Lab note sits up here, not under the results, so results arriving in the browser don't move it -->
+    <p class="hint">
+      <span id="search-hint">Ask the way you'd ask a person, like “online master's programs that start in spring”.</span> Search that understands plain language is a Lab experiment. <a class="note-link" href="/lab/search/">How it works</a>
+    </p>
+    {typed.length > MAX_QUERY && <p class="hint">Your search was shortened to {MAX_QUERY} characters.</p>}
+    {
+      personalization && (
+        <div class="use-profile" data-use-profile hidden>
+          <input type="checkbox" id="use-profile" aria-describedby="use-profile-hint" />
+          <label for="use-profile">Use what I've browsed</label>
+          <p id="use-profile-hint" class="hint" />
+        </div>
+      )
+    }
+    {
+      personalization && (
+        <script is:inline define:vars={{ profileKey: PROFILE_KEY }}>
+          // Offer "Use what I've browsed" only once this tab has browsing to use. Shown before the page is drawn, so nothing shifts.
+          try {
+            if (JSON.parse(sessionStorage.getItem(profileKey) ?? "null")?.views?.length) document.querySelector("[data-use-profile]").hidden = false;
+          } catch {}
+        </script>
+      )
+    }
+  </form>
 
+  <div class="search-page">
     <p class="search-status" role="status" data-search-status>{result ? statusText(result) : ""}</p>
     {
       result && (
@@ -153,7 +156,7 @@ const data = JSON.stringify(result ?? null).replace(/</g, "\\u003c");
   @media (max-width: 40rem) { .ai-summary { min-height: 18.5rem; } }
 
   .search-page { max-width: 52rem; }
-  .search-form { display: grid; gap: 0.5rem; }
+  .search-form { display: grid; gap: 0.5rem; max-width: 52rem; margin-bottom: 1rem; }
   .search-form label[for="search-q"] { font-weight: 600; }
   .field-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   input[type="search"] {

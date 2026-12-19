@@ -4,6 +4,7 @@
 // the programs that lead there. The filter data is in src/lib/careers-page.ts.
 import siteConfig from "../../../../site.config.ts";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 import { careers, departments, programsForCareer } from "../../../lib/catalog.ts";
 import { careerFilterData, growthText, GROWTH_OPTIONS, WAGE_OPTIONS } from "../../../lib/careers-page.ts";
 import { titleCase, usd } from "../../../lib/format.ts";
@@ -22,11 +23,11 @@ const region = careers[0].region;
 ---
 
 <BaseLayout title="Explore by career" description={`Careers that ${siteConfig.name} programs lead to, with pay, outlook, and skills in ${region}.`}>
-  <div class="page-intro">
+  <PageHeader overlap>
     <h1>Explore by Career</h1>
     <p>Start with the work you want to do. Each career shows pay and outlook in {region} and the programs that lead there.</p>
     <p><a href={`${SECTION_PATH.programs}/`}>Browse by program instead</a></p>
-  </div>
+  </PageHeader>
 
   <form class="finder" data-filter-form="career-list" data-noun="career" role="search" aria-label="Filter careers">
     <div class="field search">

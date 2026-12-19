@@ -1,16 +1,17 @@
 ---
 import siteConfig from "../../../site.config.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import McpAddress from "../../components/McpAddress.astro";
 
 const { features } = siteConfig;
 ---
 
 <BaseLayout title="Connect your AI" description={`Connect ${siteConfig.name}'s catalog to Claude, ChatGPT, Cursor, and other AI assistants.`}>
-  <div class="page-intro">
+  <PageHeader>
     <h1>Use {siteConfig.shortName} With Your AI</h1>
     <p>Connect our official catalog to the assistant you already use. It can then search programs, compare costs, look up courses, and check which offices are open.</p>
-  </div>
+  </PageHeader>
 
   {
     features.mcp && (

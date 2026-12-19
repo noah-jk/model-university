@@ -6,7 +6,7 @@ import SaveButton from "../../../components/workbench/SaveButton.astro";
 import PathHandoff from "../../../components/workbench/PathHandoff.astro";
 import { pageMeta } from "../../../lib/personalization.ts";
 import AtAGlance from "../../../components/AtAGlance.astro";
-import Breadcrumb from "../../../components/Breadcrumb.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 import EventList from "../../../components/EventList.astro";
 import { eventsAbout, hasEnded } from "../../../lib/catalog.ts";
 import { formatHours } from "../../../lib/hours.ts";
@@ -29,12 +29,13 @@ const handoff = HANDOFF_FOR[s.id as keyof typeof HANDOFF_FOR];
 ---
 
 <BaseLayout title={s.name} description={s.description} page={pageMeta.service(s)}>
-  <Breadcrumb items={[{ label: "Student services", href: "/services/" }, { label: s.name, href: path }]} />
+  <PageHeader breadcrumb={[{ label: "Student services", href: "/services/" }, { label: s.name, href: path }]}>
+    <h1>{s.name}</h1>
+    <SaveButton kind="service" id={s.id} />
+    <p class="lede">{s.description}</p>
+  </PageHeader>
   <div class="detail">
     <article>
-      <h1>{s.name}</h1>
-      <SaveButton kind="service" id={s.id} />
-      <p class="lede">{s.description}</p>
       {handoff && <PathHandoff id={handoff} />}
 
       <h2>Hours</h2>
