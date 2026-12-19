@@ -11,7 +11,7 @@ const { heading, facts } = Astro.props;
 const headingId = `glance-${heading.toLowerCase().replace(/\W+/g, "-")}`;
 ---
 
-<aside class="at-a-glance" aria-labelledby={headingId}>
+<aside class="at-a-glance strip-top" aria-labelledby={headingId}>
   <h2 id={headingId}>{titleCase(heading)}</h2>
   <dl>
     {

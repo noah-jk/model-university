@@ -3,7 +3,7 @@ import siteConfig from "../../../site.config.ts";
 import { getPage } from "../../lib/pages.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AskAiMenu from "../../components/AskAiMenu.astro";
-import PageIntro from "../../components/PageIntro.astro";
+import PhotoHero from "../../components/PhotoHero.astro";
 import introImage from "../../assets/images/students-class-1.jpg";
 import AtAGlance from "../../components/AtAGlance.astro";
 import { careers, colleges, courses, departments, programs } from "../../lib/catalog.ts";
@@ -38,19 +38,18 @@ const prompt = `Help me explore academics at ${siteConfig.name}. Use {origin}/ac
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageIntro image={introImage}>
-    <h1>{page.title}</h1>
+  <PhotoHero image={introImage} title={page.title}>
     <AskAiMenu prompt={prompt} label="Ask AI about academics" />
-  </PageIntro>
+  </PhotoHero>
 
   <div class="detail">
     <article>
       <Content />
 
-      <ul class="paths">
+      <ul class="strip-cards">
         {
           paths.map((p) => (
-            <li>
+            <li class="strip-top">
               <h2><a href={p.href}>{p.title}</a></h2>
               <p>{p.text}</p>
               <p><a class="button secondary" href={p.href}>{p.cta}</a></p>
@@ -80,10 +79,6 @@ const prompt = `Help me explore academics at ${siteConfig.name}. Use {origin}/ac
 </BaseLayout>
 
 <style>
-  .paths { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-  .paths li { border-top: 3px solid var(--fir); padding-top: 0.75rem; }
-  .detail article .paths h2 { font-size: var(--step-2); margin: 0 0 0.25rem; }
-  .paths p { margin: 0 0 0.75rem; color: var(--muted); }
   .colleges { list-style: none; padding: 0; display: grid; gap: 1rem; }
   .colleges li { display: grid; gap: 0.15rem; }
   .colleges span { color: var(--muted); }

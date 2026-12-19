@@ -2,7 +2,7 @@
 import { getPage } from "../../lib/pages.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AtAGlance from "../../components/AtAGlance.astro";
-import PageIntro from "../../components/PageIntro.astro";
+import PhotoHero from "../../components/PhotoHero.astro";
 import introImage from "../../assets/images/campus-2.jpg";
 import { colleges, courses, departments, faculty, programs, services } from "../../lib/catalog.ts";
 
@@ -11,10 +11,9 @@ const { Content } = page;
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageIntro image={introImage}>
-    <h1>{page.title}</h1>
+  <PhotoHero image={introImage} title={page.title}>
     <p>{page.description}</p>
-  </PageIntro>
+  </PhotoHero>
 
   <div class="detail">
     <article>
