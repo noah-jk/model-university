@@ -31,7 +31,7 @@ const types = [...new Set(STUDENT_LEVELS.flatMap((l) => STUDENT_TYPES[l] as read
 
 {
   siteConfig.features.workbench && (
-    <section class:list={["handoff", "needs-js", { open }]} data-reveal={open || undefined} data-handoff={id} data-state="start" data-hide-continuing={hideWhenContinuing || undefined} aria-labelledby={titleId}>
+    <section class:list={["handoff", "needs-js", { open, "strip-top": !open }]} data-reveal={open || undefined} data-handoff={id} data-state="start" data-hide-continuing={hideWhenContinuing || undefined} aria-labelledby={titleId}>
       <Heading id={titleId} class="handoff-title" tabindex="-1" data-handoff-heading>
         {titleCase(copy.heading)}
       </Heading>
@@ -77,7 +77,7 @@ const types = [...new Set(STUDENT_LEVELS.flatMap((l) => STUDENT_TYPES[l] as read
 }
 
 <style>
-  .handoff { margin-block: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 6px solid var(--fir); border-radius: var(--radius-s); background: var(--paper); max-width: 52rem; }
+  .handoff { margin-block: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--paper); max-width: 52rem; }
   .handoff[hidden] { display: none; }
   /* Open: a row in the page's flow, under a rule, with no box around it */
   .handoff.open { display: grid; gap: 0.25rem 3rem; max-width: none; margin-block: 0 4rem; padding: 1.5rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }

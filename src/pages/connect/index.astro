@@ -16,7 +16,7 @@ const { features } = siteConfig;
   {
     features.mcp && (
       <>
-        <div class="panel address">
+        <div class="panel strip-top address">
           <h2>Our MCP Server Address</h2>
           <McpAddress />
           <p>No account or key is needed. The server is read-only.</p>
@@ -63,6 +63,6 @@ const { features } = siteConfig;
 </script>
 
 <style>
-  .address { border-left: 6px solid var(--fir); margin-bottom: 2rem; }
+  .address { margin-bottom: 2rem; }
   .steps { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
 </style>

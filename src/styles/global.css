@@ -122,8 +122,6 @@ code { font-family: var(--mono); font-size: 0.92em; background: var(--mist); pad
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
 main { padding-block: clamp(2rem, 6vw, 4rem); }
 
-.page-intro { margin-bottom: 2.5rem; }
-.page-intro p { font-size: var(--step-1); color: var(--muted); }
 .lede { font-size: var(--step-1); color: var(--muted); }
 .page-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.25rem; }
 
@@ -212,6 +210,17 @@ th { font-weight: 600; }
 /* A thin strip of foliage, like the top of a card */
 .texture-strip { height: 14px; background: var(--texture-foliage-ground); position: relative; overflow: hidden; }
 .texture-strip::before { content: ""; position: absolute; inset: 0; background: var(--texture-foliage); mask: url("/textures/foliage.png") center / 600px auto; }
+/* The same strip across the top of a card or panel, its one accent (#87).
+   The strip is the top border, inked with foliage, so the box keeps its own
+   padding. Side insets assume the usual 1px border. */
+.strip-top { position: relative; border-top: 14px solid var(--texture-foliage-ground); }
+.strip-top::after { content: ""; position: absolute; top: -14px; left: -1px; right: -1px; height: 14px; background: var(--texture-foliage); mask: url("/textures/foliage.png") center / 600px auto; border-radius: var(--radius-s) var(--radius-s) 0 0; pointer-events: none; }
+/* A grid of link cards, each topped with the strip */
+.strip-cards { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.strip-cards > li { max-width: none; padding: 1rem 1.1rem 1.1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-s); }
+.strip-cards > li > :is(h2, h3) { font-size: var(--step-1); margin: 0 0 0.25rem; }
+.strip-cards p { margin: 0 0 0.75rem; color: var(--muted); }
+.strip-cards p:last-child { margin-bottom: 0; }
 
 /* Entrance animations (src/scripts/reveal.ts): blocks that start below the
    fold rise and fade in as they scroll into view. Transform and opacity only,

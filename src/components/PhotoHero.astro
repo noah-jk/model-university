@@ -1,0 +1,65 @@
+---
+// The top of a section's main page (#87): a full-width photo banner with the
+// page title in green boxes rising over its bottom edge, then the intro from
+// the slot. Something in the "side" slot (the Admissions Your Path tip) sits
+// beside the intro on wide screens and below it on small ones. The photos
+// are decorative, so by default they have no alt text.
+import { Picture } from "astro:assets";
+import BoxedTitle from "./BoxedTitle.astro";
+
+interface Props {
+  image: ImageMetadata;
+  title: string;
+  alt?: string;
+}
+const { image, title, alt = "" } = Astro.props;
+const hasSide = Astro.slots.has("side");
+---
+
+<header class="photo-hero">
+  <div class="banner">
+    <Picture
+      class="banner-photo"
+      src={image}
+      alt={alt}
+      widths={[640, 960, 1280, 1600, 1920]}
+      sizes="100vw"
+      formats={["avif", "webp"]}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero-inner">
+    <BoxedTitle text={title} />
+    <div class:list={["hero-body", { "has-side": hasSide }]}>
+      <div class="hero-text"><slot /></div>
+      {
+        hasSide && (
+          <div class="side">
+            <slot name="side" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Full bleed from inside main, and up against the header (main's top padding) */
+  .photo-hero { width: var(--page-width); margin-inline: calc(50% - var(--page-width) / 2); margin-top: calc(-1 * clamp(2rem, 6vw, 4rem)); margin-bottom: clamp(2rem, 5vw, 3rem); }
+  /* Height set by the viewport, not the photo, so nothing moves while it loads */
+  .banner { height: clamp(16rem, 42vw, 34rem); background: var(--mist); }
+  .banner :global(picture) { display: block; height: 100%; }
+  /* Faces sit high in these photos, so keep the top of the frame */
+  .banner :global(.banner-photo) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .hero-inner { max-width: var(--wrap); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  /* The title's first line rises over the photo's bottom edge */
+  .hero-inner :global(.boxed-title) { position: relative; margin: -0.85em 0 0 clamp(0.5rem, 2vw, 1.25rem); }
+  .hero-body { display: grid; gap: 1.5rem 3rem; margin-top: 1.5rem; }
+  @media (min-width: 56rem) { .hero-body.has-side { grid-template-columns: minmax(0, 1fr) clamp(18rem, 38%, 26rem); align-items: start; } }
+  /* If what's in the side slot is hidden (a dismissed tip), the text takes the full width */
+  .hero-body:has(> .side > [hidden]:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .side { min-width: 0; }
+  .hero-text :global(p) { font-size: var(--step-1); color: var(--muted); }
+  .hero-text :global(p:last-child), .hero-text :global(:last-child) { margin-bottom: 0; }
+</style>

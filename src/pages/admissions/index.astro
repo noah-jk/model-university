@@ -5,7 +5,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { JOURNEY } from "../../lib/personalization-settings.ts";
 import PathHandoff from "../../components/workbench/PathHandoff.astro";
 import AskAiMenu from "../../components/AskAiMenu.astro";
-import PageIntro from "../../components/PageIntro.astro";
+import PhotoHero from "../../components/PhotoHero.astro";
 import introImage from "../../assets/images/students-campus-2.jpg";
 import EventList from "../../components/EventList.astro";
 import { events, hasEnded } from "../../lib/catalog.ts";
@@ -39,24 +39,23 @@ const prompt = `I'm thinking about applying to ${siteConfig.name}. Use {origin}/
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageIntro image={introImage}>
-    <h1>{page.title}</h1>
+  <PhotoHero image={introImage} title={page.title}>
     <p class="lede">{page.description}</p>
     <div class="intro-actions">
       <a class="button" href={JOURNEY.find((j) => j.step === "apply")!.href} data-journey-apply>Apply</a>
       <AskAiMenu prompt={prompt} label="Ask AI about applying" quiet />
     </div>
     {siteConfig.features.workbench && <PathHandoff id="admissions" slot="side" />}
-  </PageIntro>
+  </PhotoHero>
 
   <div class="detail">
     <article>
       <Content />
 
-      <ul class="paths">
+      <ul class="strip-cards">
         {
           paths.map((p) => (
-            <li>
+            <li class="strip-top">
               <h2><a href={p.href}>{p.title}</a></h2>
               <p>{p.text}</p>
             </li>
@@ -66,10 +65,10 @@ const prompt = `I'm thinking about applying to ${siteConfig.name}. Use {origin}/
 
       <section aria-labelledby="audiences-title">
         <h2 id="audiences-title">Steps for Your Situation</h2>
-        <ul class="paths audiences">
+        <ul class="strip-cards audiences">
           {
             audiences.map((a) => (
-              <li>
+              <li class="strip-top">
                 <h3><a href={a.href}>{a.title}</a></h3>
                 <p>{a.text}</p>
               </li>
@@ -85,7 +84,7 @@ const prompt = `I'm thinking about applying to ${siteConfig.name}. Use {origin}/
       </section>
     </article>
 
-    <aside class="panel deadlines" aria-labelledby="deadlines-title">
+    <aside class="panel strip-top deadlines" aria-labelledby="deadlines-title">
       <h2 id="deadlines-title">First-Year Deadlines</h2>
       <table>
         <caption class="visually-hidden">Application deadlines by start term</caption>
@@ -103,16 +102,12 @@ const prompt = `I'm thinking about applying to ${siteConfig.name}. Use {origin}/
 
 <style>
   .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.25rem; }
-  /* The Your Path panel beside the intro (PageIntro's side slot): no extra
+  /* The Your Path panel beside the intro (PhotoHero's side slot): no extra
      margin, and its picker stacks */
-  :global(.page-intro .side .handoff) { margin: 0; }
-  :global(.page-intro .side .handoff-pick) { flex-direction: column; align-items: stretch; }
-  :global(.page-intro .side .handoff-pick select) { width: 100%; }
-  .paths { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-  .paths li { border-top: 3px solid var(--fir); padding-top: 0.75rem; }
-  .detail article .paths h2, .detail article .paths h3 { font-size: var(--step-1); margin: 0 0 0.25rem; }
+  :global(.photo-hero .side .handoff) { margin: 0; }
+  :global(.photo-hero .side .handoff-pick) { flex-direction: column; align-items: stretch; }
+  :global(.photo-hero .side .handoff-pick select) { width: 100%; }
   .audiences { margin-top: 1rem; }
-  .paths p { margin: 0; color: var(--muted); }
   .deadlines { align-self: start; }
   .deadlines h2 { font-size: var(--step-1); }
   .deadlines p { font-size: var(--step--1); color: var(--muted); margin: 1rem 0 0; }

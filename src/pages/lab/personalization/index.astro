@@ -24,7 +24,7 @@ const step = (name: string) => JOURNEY.find((j) => j.step === name)!;
   <article class="prose">
     {
       enabled ? (
-        <section class="panel try" aria-labelledby="try-title">
+        <section class="panel strip-top try" aria-labelledby="try-title">
           <h2 id="try-title">Try It</h2>
           <ol>
             <li>
@@ -64,7 +64,7 @@ const step = (name: string) => JOURNEY.find((j) => j.step === name)!;
 </BaseLayout>
 
 <style>
-  .try { margin-block: 1.5rem 2rem; border-left: 6px solid var(--fir); }
+  .try { margin-block: 1.5rem 2rem; }
   .try h2 { margin-top: 0; }
   .try ol { padding-left: 1.25rem; }
   .try li { margin-bottom: 0.5rem; }
