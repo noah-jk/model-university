@@ -1,15 +1,15 @@
 ---
-// "Still not sure?" (#73): a green callout above the footer on every page,
-// with the next ways to reach the university. Hidden on the pages its actions
-// lead to. The paths come from JOURNEY; the words are placeholder.
+// "Still not sure?" (#73): a green callout above the footer, with the next
+// ways to reach the university. showsStillNotSure() decides which pages get
+// it. The paths come from JOURNEY; the words are placeholder.
 import siteConfig from "../../site.config.ts";
 import { JOURNEY } from "../lib/personalization-settings.ts";
+import { showsStillNotSure } from "../lib/still-not-sure.ts";
 
 const step = (name: string) => JOURNEY.find((j) => j.step === name)!;
 const requestInfo = step("requestInfo");
 const visit = step("visit");
-const here = Astro.url.pathname;
-const show = here !== requestInfo.href && here !== visit.href;
+const show = showsStillNotSure(Astro.url.pathname);
 ---
 
 {
