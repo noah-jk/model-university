@@ -13,7 +13,7 @@ import ProgramHero from "../../../../components/programs/ProgramHero.astro";
 import StartDates from "../../../../components/programs/StartDates.astro";
 import ProgramCareers from "../../../../components/programs/ProgramCareers.astro";
 import { collegeOf, departmentOf, eventsForProgram, facultyInDepartment, hasEnded, relatedPrograms, storyOf } from "../../../../lib/catalog.ts";
-import { listText, usd } from "../../../../lib/format.ts";
+import { listText, titleCase, usd } from "../../../../lib/format.ts";
 import { scenePhotos, storyPhotos } from "../../../../lib/photos.ts";
 import { curriculum, programFaqs, programJsonLd } from "../../../../lib/program-page.ts";
 import { pagePath, subjectPath } from "../../../../lib/urls.ts";
@@ -49,7 +49,7 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
   <div class="detail">
     <article>
       <section class="why" aria-labelledby="why-title">
-        <h2 id="why-title">Why study {department.field} at {siteConfig.shortName}</h2>
+        <h2 id="why-title">Why Study {department.field} at {siteConfig.shortName}</h2>
         {intro !== p.description && <p>{intro}</p>}
         <div class="why-grid">
           <ul class="highlights">
@@ -66,7 +66,7 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
         </div>
       </section>
 
-      <h2>What you'll learn</h2>
+      <h2>What You'll Learn</h2>
       <ul>{p.outcomes.map((o) => <li>{o}</li>)}</ul>
 
       <ProgramCareers program={p} />
@@ -74,11 +74,11 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
       {
         stages.length > 0 && (
           <section aria-labelledby="study-title">
-            <h2 id="study-title">What you'll study</h2>
+            <h2 id="study-title">What You'll Study</h2>
             <div class="stages">
               {stages.map((stage) => (
                 <div class="stage">
-                  <h3>{stage.label}</h3>
+                  <h3>{titleCase(stage.label)}</h3>
                   <p class="stage-note">{stage.note}</p>
                   <ul>
                     {stage.courses.map((c) => (
@@ -103,7 +103,7 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
       {
         people.length > 0 && (
           <section aria-labelledby="faculty-title">
-            <h2 id="faculty-title">Meet the faculty</h2>
+            <h2 id="faculty-title">Meet the Faculty</h2>
             <ul class="people">
               {people.map((f) => (
                 <li>
@@ -118,7 +118,7 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
       }
 
       <section aria-labelledby="story-title">
-        <h2 id="story-title">In their words</h2>
+        <h2 id="story-title">In Their Words</h2>
         <figure class="story">
           <Picture class="portrait" src={storyPhotos[story.photo]} alt="" widths={[160, 320]} sizes="8rem" formats={["avif", "webp"]} />
           <div>
@@ -128,11 +128,11 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
         </figure>
       </section>
 
-      <h2>Admission requirements</h2>
+      <h2>Admission Requirements</h2>
       <ul>{p.requirements.map((r) => <li>{r}</li>)}</ul>
 
       <section aria-labelledby="cost-title">
-        <h2 id="cost-title">Cost and aid</h2>
+        <h2 id="cost-title">Cost and Aid</h2>
         <p>
           Tuition is {usd(p.tuition_per_credit_usd)} per credit. At {p.credits} credits, that's about {usd(p.estimated_total_tuition_usd)} in total, before grants and
           scholarships.
@@ -146,14 +146,14 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
       {
         upcoming.length > 0 && (
           <section aria-labelledby="events-title">
-            <h2 id="events-title">Upcoming events</h2>
+            <h2 id="events-title">Upcoming Events</h2>
             <EventList events={upcoming} upcomingOnly limit={3} />
           </section>
         )
       }
 
       <section aria-labelledby="faq-title">
-        <h2 id="faq-title">Questions people ask</h2>
+        <h2 id="faq-title">Questions People Ask</h2>
         <div class="faqs">
           {
             faqs.map((f) => (
@@ -169,7 +169,7 @@ const jsonLd = JSON.stringify(programJsonLd(p, Astro.site!)).replace(/</g, "\\u0
       {
         related.length > 0 && (
           <>
-            <h2>Related programs</h2>
+            <h2>Related Programs</h2>
             <ul class="related-cards">
               {related.map((r) => (
                 <li>

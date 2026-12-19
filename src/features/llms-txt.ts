@@ -27,7 +27,7 @@ export const GET: APIRoute = ({ site }) => {
     );
   }
   if (features.jsonFeeds) {
-    sections.push(`## Data feeds
+    sections.push(`## Data Feeds
 
 - [All programs (JSON)](${url("/data/programs.json")}): every program with tuition, deadlines, requirements, and careers
 - [All courses (JSON)](${url("/data/courses.json")}): the full course catalog
@@ -35,8 +35,8 @@ export const GET: APIRoute = ({ site }) => {
 - [All careers (JSON)](${url("/data/careers.json")}): careers the programs lead to, with SOC codes, Washington and national wages, outlook, skills, and program ids`);
   }
   sections.push(enrollmentSection(url));
-  sections.push(`## Student services\n\n${services.map((s) => `- [${s.name}](${page("services", s.id)}): ${s.description}`).join("\n")}`);
-  sections.push(`## Course subjects\n\n${departments.map((d) => `- [${d.field} (${d.course_prefix})](${url(subjectPath(d.id))})`).join("\n")}`);
+  sections.push(`## Student Services\n\n${services.map((s) => `- [${s.name}](${page("services", s.id)}): ${s.description}`).join("\n")}`);
+  sections.push(`## Course Subjects\n\n${departments.map((d) => `- [${d.field} (${d.course_prefix})](${url(subjectPath(d.id))})`).join("\n")}`);
   for (const college of colleges) {
     const list = programs.filter((p) => collegeOf(p).id === college.id);
     sections.push(
@@ -58,7 +58,7 @@ export const GET: APIRoute = ({ site }) => {
   // Upcoming as of when the site was built; search_events has live results
   const upcoming = events.filter((e) => !hasEnded(e));
   sections.push(
-    `## Upcoming events\n\nTimes are Pacific. [All events](${url("/about/events/")})\n\n${upcoming
+    `## Upcoming Events\n\nTimes are Pacific. [All events](${url("/about/events/")})\n\n${upcoming
       .map((e) => `- [${e.title}](${url(pagePath("events", e.id))}): ${eventWhen(e)}, ${e.campus === "Online" ? "online" : `${e.location}, ${e.campus}`}`)
       .join("\n")}`
   );
@@ -80,7 +80,7 @@ function enrollmentSection(url: (path: string) => string) {
     return `- ${term}:\n${lines.join("\n")}`;
   });
   const lines = [
-    "## Enrollment steps and academic calendar",
+    "## Enrollment Steps and Academic Calendar",
     "What each kind of student does to enroll, and the dates that apply to them. Application deadlines aren't in the calendar: each program lists its own.",
     [
       `- [First-year students: how to apply](${url("/admissions/apply/")})`,

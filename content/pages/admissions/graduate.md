@@ -1,6 +1,6 @@
 ---
 slug: admissions/graduate
-title: Graduate students
+title: Graduate Students
 description: Steps, dates, and help for students applying to Cascadia State's master's, doctoral, and graduate certificate programs.
 ---
 

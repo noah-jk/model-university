@@ -1,6 +1,6 @@
 ---
 slug: admissions/request-info
-title: Request information
+title: Request Information
 description: Tell us what you're interested in, and we'll send details about programs, costs, deadlines, and next steps.
 ---
 

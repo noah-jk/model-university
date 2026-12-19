@@ -6,7 +6,7 @@ import siteConfig from "../../../../site.config.ts";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { careers, departments, programsForCareer } from "../../../lib/catalog.ts";
 import { careerFilterData, growthText, GROWTH_OPTIONS, WAGE_OPTIONS } from "../../../lib/careers-page.ts";
-import { usd } from "../../../lib/format.ts";
+import { titleCase, usd } from "../../../lib/format.ts";
 import { pagePath, SECTION_PATH } from "../../../lib/urls.ts";
 import { EDUCATION_LEVELS } from "../../../lib/vocab.ts";
 
@@ -23,7 +23,7 @@ const region = careers[0].region;
 
 <BaseLayout title="Explore by career" description={`Careers that ${siteConfig.name} programs lead to, with pay, outlook, and skills in ${region}.`}>
   <div class="page-intro">
-    <h1>Explore by career</h1>
+    <h1>Explore by Career</h1>
     <p>Start with the work you want to do. Each career shows pay and outlook in {region} and the programs that lead there.</p>
     <p><a href={`${SECTION_PATH.programs}/`}>Browse by program instead</a></p>
   </div>
@@ -58,7 +58,7 @@ const region = careers[0].region;
           <li data-search={data.search} data-field={data.field} data-education={data.education} data-wage={data.wage} data-growth={data.growth}>
             <div>
               <h2>
-                <a href={pagePath("careers", c.id)}>{c.name}</a>
+                <a href={pagePath("careers", c.id)}>{titleCase(c.name)}</a>
               </h2>
               <p>{c.summary}</p>
             </div>

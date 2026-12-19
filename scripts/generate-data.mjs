@@ -431,12 +431,18 @@ function addEvent({ title, date, start, end, endDate = date, ...rest }) {
   });
 }
 
-// Campus tours: first Friday on the Tacoma Bay campus, third Friday in Olympia
+// Days campus is closed (holidays and winter break) in the months tours run
+const CAMPUS_CLOSED = new Set(["2026-11-26", "2026-11-27", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01", "2027-01-18", "2027-02-15"]);
+
+// Campus tours: first Friday on the Tacoma Bay campus, third Friday in Olympia.
+// A tour that falls on a closed day moves to the next Friday.
 for (const [year, month] of academicMonths.slice(1, 8)) {
   for (const [n, campus, place] of [[1, "Tacoma Bay campus", "Admissions lobby, Rainier Student Center"], [3, "Olympia campus", "Welcome center, Salish Hall"]]) {
+    let date = nthWeekday(year, month, 5, n);
+    if (CAMPUS_CLOSED.has(date)) date = nthWeekday(year, month, 5, n + 1);
     addEvent({
-      title: `Campus tour: ${campus.replace(" campus", "")}`,
-      date: nthWeekday(year, month, 5, n),
+      title: `Campus Tour: ${campus.replace(" campus", "")}`,
+      date,
       start: "10:00",
       end: "11:30",
       category: "Admissions",
@@ -589,7 +595,7 @@ for (const date of ["2026-10-07", "2027-04-06"]) {
 // Public lectures by faculty
 for (const [department, title, date, about] of [
   ["marine-biology", "Orcas, Salmon, and a Changing Salish Sea", "2026-10-14", "how warming water and shifting salmon runs are reshaping life for the region's resident orcas"],
-  ["geology", "Living with the Cascadia Subduction Zone", "2026-11-18", "what the geologic record says about the next great Northwest earthquake, and how communities can prepare"],
+  ["geology", "Living With the Cascadia Subduction Zone", "2026-11-18", "what the geologic record says about the next great Northwest earthquake, and how communities can prepare"],
   ["computer-science", "Who Checks the Algorithm? Fairness in Everyday Software", "2026-12-09", "how the software behind loans, hiring, and benefits gets tested for fairness, and where it falls short"],
   ["public-health", "Wildfire Smoke and Community Health", "2027-01-13", "what a decade of smoky summers has taught researchers about protecting the people most at risk"],
   ["history", "Tacoma's Waterfront: A Working History", "2027-01-27", "the people, industries, and labor movements that built Commencement Bay"],
@@ -748,11 +754,11 @@ addEvent({
 // doesn't change any other event.
 const targeted = [
   { title: "International Student Admissions Webinar", dates: ["2026-11-18", "2027-02-10"], start: "08:00", end: "09:00", category: "Admissions", audience: ["Prospective students"], location: "Online", campus: "Online", registration_required: true, levels: ["Undergraduate", "Graduate"], student_types: ["International"], description: "Admissions and International Student Services walk through applying from outside the U.S., English proficiency scores, financial documents, and getting your I-20. Scheduled early in the day for students in Asia.", related: { services: ["international-student-services", "admissions"] } },
-  { title: "Transfer Credit Drop-in", dates: ["2027-01-27", "2027-04-21"], start: "15:00", end: "17:00", category: "Admissions", audience: ["Prospective students", "Current students"], location: "Transfer Center, Rainier Student Center", campus: "Tacoma Bay campus", levels: ["Undergraduate"], student_types: ["Transfer", "Returning adult"], description: "Bring your transcripts and see how your credits apply to the program you want. No appointment needed.", related: { services: ["transfer-center"] } },
+  { title: "Transfer Credit Drop-In", dates: ["2027-01-27", "2027-04-21"], start: "15:00", end: "17:00", category: "Admissions", audience: ["Prospective students", "Current students"], location: "Transfer Center, Rainier Student Center", campus: "Tacoma Bay campus", levels: ["Undergraduate"], student_types: ["Transfer", "Returning adult"], description: "Bring your transcripts and see how your credits apply to the program you want. No appointment needed.", related: { services: ["transfer-center"] } },
   { title: "Returning to College: Information Session for Adult Learners", dates: ["2026-12-02", "2027-03-10"], start: "18:00", end: "19:00", category: "Admissions", audience: ["Prospective students"], location: "Online", campus: "Online", registration_required: true, levels: ["Undergraduate"], student_types: ["Returning adult"], description: "Finishing a degree around work and family: evening and online classes, credit for prior learning, aid for part-time students, and veterans' benefits.", related: { services: ["academic-advising", "financial-aid-and-scholarships", "veterans-services"] } },
   { title: "First-Year Admissions Q&A", dates: ["2026-11-04", "2027-01-13"], start: "18:00", end: "19:00", category: "Admissions", audience: ["Prospective students", "Families"], location: "Online", campus: "Online", registration_required: true, levels: ["Undergraduate"], student_types: ["First-year"], description: "Admissions counselors answer questions from high school students and their families about applying, deadlines, and what happens after you're admitted.", related: { services: ["admissions"] } },
   { title: "Graduate Funding and Assistantships Webinar", dates: ["2027-01-20"], start: "12:00", end: "13:00", category: "Money", audience: ["Prospective students"], location: "Online", campus: "Online", registration_required: true, levels: ["Graduate"], student_types: ["New graduate student", "International"], description: "How teaching and research assistantships, fellowships, and graduate loans work, and how to ask your program about openings.", related: { services: ["graduate-school-office", "financial-aid-and-scholarships"] } },
-  { title: "Registration Help Drop-in", dates: ["2026-11-10", "2027-02-17", "2027-05-18"], start: "11:00", end: "13:00", category: "Academics", audience: ["Current students"], location: "Registrar, Rainier Student Center", campus: "Tacoma Bay campus", levels: ["Undergraduate", "Graduate"], student_types: ["Current student"], description: "Registrar and advising staff help with holds, waitlists, and building next term's schedule, the week registration opens.", related: { services: ["registrar", "academic-advising"] } },
+  { title: "Registration Help Drop-In", dates: ["2026-11-10", "2027-02-17", "2027-05-18"], start: "11:00", end: "13:00", category: "Academics", audience: ["Current students"], location: "Registrar, Rainier Student Center", campus: "Tacoma Bay campus", levels: ["Undergraduate", "Graduate"], student_types: ["Current student"], description: "Registrar and advising staff help with holds, waitlists, and building next term's schedule, the week registration opens.", related: { services: ["registrar", "academic-advising"] } },
 ];
 for (const { dates, ...event } of targeted) for (const date of dates) addEvent({ ...event, date });
 

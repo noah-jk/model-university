@@ -1,5 +1,5 @@
 ---
-title: Geology students install earthquake sensors across both campuses
+title: Geology Students Install Earthquake Sensors Across Both Campuses
 date: 2026-08-26
 summary: A network of student-built seismometers now feeds live data to a regional earthquake monitoring network.
 author: College of Science

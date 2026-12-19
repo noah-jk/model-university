@@ -1,6 +1,6 @@
 ---
 slug: admissions/visit/schedule
-title: Schedule a visit
+title: Schedule a Visit
 description: Choose a day to tour campus with a current student, meet an admissions counselor, and sit in on a class.
 ---
 

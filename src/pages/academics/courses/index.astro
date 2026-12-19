@@ -17,7 +17,7 @@ const prompt = `Help me plan courses at ${siteConfig.name} using {origin}/llms.t
 
 <BaseLayout title="Course catalog" description={`Every course offered at ${siteConfig.name}, by subject.`}>
   <div class="page-intro">
-    <h1>Course catalog</h1>
+    <h1>Course Catalog</h1>
     <p>{courses.length.toLocaleString("en-US")} courses across {departments.length} subjects.</p>
     <AskAiMenu prompt={prompt} label="Explore courses with AI" />
   </div>

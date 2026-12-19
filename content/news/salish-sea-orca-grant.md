@@ -1,5 +1,5 @@
 ---
-title: Marine biologists win grant to track orca prey in the Salish Sea
+title: Marine Biologists Win Grant to Track Orca Prey in the Salish Sea
 date: 2026-09-28
 summary: A three-year federal grant funds research on how changing salmon runs affect the region's endangered resident orcas, with paid roles for students.
 author: Office of University Communications

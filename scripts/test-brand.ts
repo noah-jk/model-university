@@ -4,6 +4,7 @@
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { contrast, PAIRS, readTokens } from "../src/lib/brand.ts";
+import { titleCase } from "../src/lib/format.ts";
 
 const check = (ok: unknown, message: string) => {
   if (!ok) throw new Error(message);
@@ -46,5 +47,26 @@ for (const [file, kb] of BUDGETS) {
   check(size <= kb * 1024, `${file.split("/").pop()}: ${(size / 1024).toFixed(0)} KB, under the ${kb} KB budget`);
 }
 for (const [file] of BUDGETS) check(css.includes(`/${file.replace("public/", "")}`), `global.css uses ${file.replace("public/", "/")}`);
+
+// Headings are in title case (CLAUDE.md). titleCase() handles data shown as a
+// heading; the fixed headings in templates, scripts, and Markdown are checked here.
+check(titleCase("pay range: IT manager") === "Pay Range: IT Manager", "titleCase: words after a colon are capitalized, acronyms kept");
+check(titleCase("pick up where you left off") === "Pick Up Where You Left Off", "titleCase: the last word is capitalized, even a short one");
+check(titleCase("study finds clean-air rooms cut smoke-related clinic visits") === "Study Finds Clean-Air Rooms Cut Smoke-Related Clinic Visits", "titleCase: each part of a hyphenated word is capitalized");
+check(titleCase("build a future as an entrepreneur in the arts") === "Build a Future as an Entrepreneur in the Arts", "titleCase: short articles, conjunctions, and prepositions stay lowercase");
+check(titleCase("what’s sent to the model") === "What’s Sent to the Model" && titleCase("use llms.txt with ChatGPT") === "Use llms.txt With ChatGPT", "titleCase: apostrophes, file names, and brand names");
+
+const files = (dir: string, ext: RegExp): string[] =>
+  readdirSync(dir).flatMap((name) => {
+    const path = `${dir}/${name}`;
+    return statSync(path).isDirectory() ? files(path, ext) : ext.test(name) ? [path] : [];
+  });
+const root = new URL("..", import.meta.url).pathname;
+const headings = [
+  ...files(`${root}src`, /\.(astro|ts)$/).flatMap((f) => [...readFileSync(f, "utf8").matchAll(/<(h[1-6]|Heading)\b[^>]*>\s*([^<{}$]+?)\s*<\/\1>/g)].map((m) => [f, m[2]])),
+  ...files(`${root}content`, /\.md$/).flatMap((f) => [...readFileSync(f, "utf8").matchAll(/^(?:title: |#{1,6} )(.+)$/gm)].map((m) => [f, m[1]])),
+];
+const notTitleCase = headings.filter(([, text]) => titleCase(text) !== text);
+check(!notTitleCase.length, `headings: all ${headings.length} fixed headings in templates and Markdown are in title case${notTitleCase.length ? `; not: ${notTitleCase.map(([f, t]) => `"${t}" (${f.replace(root, "")})`).join(", ")}` : ""}`);
 
 console.log("\nBrand checks passed.");

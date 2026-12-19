@@ -1,5 +1,5 @@
 ---
-title: Study finds clean-air rooms cut smoke-related clinic visits
+title: Study Finds Clean-Air Rooms Cut Smoke-Related Clinic Visits
 date: 2026-08-05
 summary: Public health researchers found fewer smoke-related clinic visits in neighborhoods with community clean-air rooms during last summer's wildfire season.
 author: College of Health & Human Services

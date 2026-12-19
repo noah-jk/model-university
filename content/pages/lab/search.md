@@ -1,10 +1,10 @@
 ---
 slug: lab/search
-title: Natural-language search
+title: Natural-Language Search
 description: Search the catalog the way you'd ask a person. A language model reads your search and picks the right catalog searches, and every result comes from the catalog itself.
 ---
 
-## How it works
+## How It Works
 
 1. You type a search in your own words, like "online health master's programs that start in spring."
 2. The site sends it to Gemini, Google's language model, along with descriptions of the catalog's search tools. They're the same tools the site's MCP server offers to AI assistants, so on-site search and bring-your-own-AI answers come from one source.
@@ -16,7 +16,7 @@ Results come in seven kinds: programs, courses, careers, faculty, events, studen
 
 That takes one request to the model per search, plus one for an AI summary when a search gets one (below). For a question like "is the writing center open right now?", the quick answer is written from the service's opening hours, not by the model.
 
-## What's sent to the model
+## What's Sent to the Model
 
 - Your search.
 - Instructions, the search tools, and the names of the university's colleges, fields of study, and student services.
@@ -24,7 +24,7 @@ That takes one request to the model per search, plus one for an AI summary when 
 
 Nothing else goes to the model, including your IP address. To limit searches to 10 a minute per visitor, the site keeps a count under a scrambled (hashed) version of your IP address. Its logs record how long searches take and how many results they find, never what you searched for.
 
-## AI summaries
+## AI Summaries
 
 For a search that reads like a question, such as "what science programs do you offer?", a short summary appears above the results: about 200 characters, with links to the results it's based on. A search for a topic, like "chemistry," doesn't get one, and neither does a search answered by keywords or with fewer than two results.
 
@@ -34,7 +34,7 @@ For a search that reads like a question, such as "what science programs do you o
 - It's marked "Written by AI from the results below", and its sources are linked, so you can check it. It can still be wrong about what the records mean.
 - The suggested searches in the search box have summaries written ahead of time, in `content/search/suggested-summaries.json`, so they show straight away and need no model. Their dates (the next campus tours, the FAFSA priority date) are filled in from the events and the academic calendar each time, so they don't go stale. Change a suggested search at all and the model writes the summary as usual.
 
-## When the model isn't used
+## When the Model Isn't Used
 
 Keyword search answers instead, and the page says "Showing keyword results," when:
 

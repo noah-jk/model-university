@@ -7,6 +7,7 @@ import PageIntro from "../../components/PageIntro.astro";
 import introImage from "../../assets/images/students-campus-3.jpg";
 import { pagePath } from "../../lib/urls.ts";
 import { SERVICE_CATEGORIES } from "../../lib/vocab.ts";
+import { titleCase } from "../../lib/format.ts";
 
 const services = (await getCollection("services")).map((s) => s.data).sort((a, b) => a.name.localeCompare(b.name));
 const categories = [...SERVICE_CATEGORIES].sort().filter((cat) => services.some((s) => s.category === cat));
@@ -17,7 +18,7 @@ const prompt = `I'm a student at ${siteConfig.name}. Use {origin}/llms.txt to fi
 
 <BaseLayout title="Student services" description={`Student services and support offices at ${siteConfig.name}.`}>
   <PageIntro image={introImage}>
-    <h1>Student services</h1>
+    <h1>Student Services</h1>
     <p>Support for every part of student life, from tutoring to tuition.</p>
     <AskAiMenu prompt={prompt} label="Find a service with AI" />
   </PageIntro>
@@ -29,7 +30,7 @@ const prompt = `I'm a student at ${siteConfig.name}. Use {origin}/llms.txt to fi
   {
     categories.map((cat) => (
       <section aria-labelledby={headingId(cat)}>
-        <h2 id={headingId(cat)}>{cat}</h2>
+        <h2 id={headingId(cat)}>{titleCase(cat)}</h2>
         <ul class="entry-list">
           {services
             .filter((s) => s.category === cat)

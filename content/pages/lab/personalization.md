@@ -1,10 +1,10 @@
 ---
 slug: lab/personalization
-title: Session-based personalization
+title: Session-Based Personalization
 description: The site follows your progress from exploring programs to applying, in one browser tab, without cookies, accounts, or sending anything to a server. Open the panel to watch it work.
 ---
 
-## What it does
+## What It Does
 
 The site keeps track of where you are in the application journey that most students follow:
 
@@ -19,7 +19,7 @@ Along the way, the site adds up a simple interest profile: which departments, co
 
 Each of these has a "Why am I seeing this?" note that names the reason, such as "You've looked at 3 programs, mostly in Nursing."
 
-## What's stored
+## What's Stored
 
 - **Pages you view**: for each program, course, career, faculty, service, event, and news page, its type, name, address, and time, plus its department, college, level, and format when it has them.
 - **Your form answers**: name and email from both forms; degree level, student type, program of interest, start term, and whether you're military-connected from the request-information form; and visit date, number of guests, and phone number (if you give one) from the visit form.
@@ -27,11 +27,11 @@ Each of these has a "Why am I seeing this?" note that names the reason, such as 
 
 There's no tracking of searches, scrolling, or anything else.
 
-## Where it's stored
+## Where It's Stored
 
 Only in your browser's **sessionStorage**, which belongs to this one tab. The page log keeps the last 50 views. Nothing is sent to Cascadia State or anyone else, the forms aren't connected to any system, no cookies are set, and there are no third-party scripts. Closing the tab erases everything, and **Reset session** in the Under the hood panel erases it immediately. For a clean slate, such as before a demo, **Start over completely** also clears everything saved on Your Path, then reloads the page so nothing on it is personalized.
 
-## Why this is privacy-friendly
+## Why This Is Privacy-Friendly
 
 Most personalization builds a profile on a server and follows you across visits and devices. This experiment does the opposite: the profile never leaves the tab, lasts only as long as the tab does, and everything in it, including your form answers, is visible to you in the Under the hood panel. A real site would send form answers to its admissions team, but it wouldn't need to keep a browsing profile anywhere but your own browser.
 

@@ -1,5 +1,5 @@
 ---
-title: Basic Needs Center expands pantry hours and adds evening pickup
+title: Basic Needs Center Expands Pantry Hours and Adds Evening Pickup
 date: 2026-09-09
 summary: The campus food pantry is now open four afternoons a week, with evening pickup for students who work during the day.
 author: Division of Student Affairs

@@ -9,7 +9,7 @@
 import siteConfig from "../../../site.config.ts";
 import { announce } from "../enhance.ts";
 import { combobox } from "../combobox.ts";
-import { listText } from "../../lib/format.ts";
+import { listText, titleCase } from "../../lib/format.ts";
 import { longDay } from "../../lib/dates.ts";
 import { rulesFrom, type Rules, type RulesLookup } from "../../lib/enrollment-rules.ts";
 import { upcomingTerms } from "../../lib/terms.ts";
@@ -202,7 +202,7 @@ function dateRow(e: PathEntry) {
 function officesAside(plan: Plan) {
   if (!plan.offices.length) return "";
   return `<aside class="plan-offices" aria-labelledby="offices-title">
-    <h2 id="offices-title" tabindex="-1" data-focus-key="offices-heading">Offices for you</h2>
+    <h2 id="offices-title" tabindex="-1" data-focus-key="offices-heading">Offices for You</h2>
     <ul class="offices">${plan.offices
       .map(
         (o) => `<li data-office="${esc(o.id)}">
@@ -263,7 +263,7 @@ function renderPlan(w: Workbench, plan: Plan | undefined, profile: ResolvedProfi
     : "";
   panels.plan.innerHTML = `<div class="plan-layout">
     <div class="plan-main">
-      <h2 class="visually-hidden" id="plan-title" tabindex="-1" data-focus-key="plan-heading">Your plan</h2>
+      <h2 class="visually-hidden" id="plan-title" tabindex="-1" data-focus-key="plan-heading">Your Plan</h2>
       <p class="plan-for">${plan ? `${esc(plan.reason)}.` : `Choose your student type and level above to see your steps. Until then, here are the dates of what you've saved.`}</p>
       ${doneAndPassed}
       ${plan ? appliedPanel(plan) : ""}
@@ -299,8 +299,8 @@ function renderItem(item: WorkbenchItem, w: Workbench, group: WorkbenchItem[], o
     </div>`;
   } else {
     const title = missing
-      ? `<span class="wb-missing">${esc(name)}</span>`
-      : `<a href="${esc((entry as { url: string }).url)}" data-focus-key="${key("link")}">${esc(name)}</a>`;
+      ? `<span class="wb-missing">${esc(titleCase(name))}</span>`
+      : `<a href="${esc((entry as { url: string }).url)}" data-focus-key="${key("link")}">${esc(titleCase(name))}</a>`;
     const facts = entry ? `<p class="facts">${factsFor(item.kind as ContentKind, entry).map((f) => `<span>${esc(f)}</span>`).join("")}</p>` : "";
     const changed = entry ? changesSinceSaved(item, entry) : [];
     const flags = [
@@ -339,7 +339,7 @@ function renderItem(item: WorkbenchItem, w: Workbench, group: WorkbenchItem[], o
 function renderSuggested(plan: Plan | undefined) {
   if (!plan?.events.length || !index) return "";
   return `<section class="wb-group" aria-labelledby="group-suggested">
-    <h2 id="group-suggested" tabindex="-1" data-focus-key="group:suggested">Suggested events</h2>
+    <h2 id="group-suggested" tabindex="-1" data-focus-key="group:suggested">Suggested Events</h2>
     <ol class="wb-items">${plan.events
       .map(({ id, event, reason }) => {
         const facts = factsFor("event", event).map((f) => `<span>${esc(f)}</span>`).join("");
@@ -369,7 +369,7 @@ function pickup() {
   const recent = personalization ? recentPages(loadSession(), 4).filter((v) => v.type !== "page").slice(0, 3) : [];
   if (!recent.length) return "";
   return `<section class="pickup-section" aria-labelledby="pickup-title">
-    <h2 id="pickup-title">Pick up where you left off</h2>
+    <h2 id="pickup-title">Pick Up Where You Left Off</h2>
     <ul class="pickup">${recent
       .map((view) => {
         const kind = view.type as ContentKind;
@@ -386,7 +386,7 @@ function pickup() {
 // Nothing saved yet: what saving is for
 function renderEmpty() {
   return `<div class="empty">
-    <h2 tabindex="-1" data-focus-key="empty-heading">Nothing saved yet</h2>
+    <h2 tabindex="-1" data-focus-key="empty-heading">Nothing Saved Yet</h2>
     <p>You can also save programs, courses, events, and people as you browse: use <strong>Save to ${esc(WORKBENCH_LABEL)}</strong> on their pages, in the program list, or in search results.</p>
   </div>`;
 }
@@ -436,8 +436,8 @@ function renderCompare(w: Workbench, term: string) {
   const full = ids.length >= MAX_COMPARE;
   const groups = [
     compared.length && `<div class="chip-group"><h3 id="comparing-title">Comparing</h3><ul class="chips" aria-labelledby="comparing-title">${compared.map((c) => chip(c.id, c.program.name, "remove")).join("")}</ul></div>`,
-    others.length && `<div class="chip-group"><h3 id="also-saved-title">Also saved</h3><ul class="chips" aria-labelledby="also-saved-title">${others.map((c) => chip(c.id, c.program.name, "add")).join("")}</ul></div>`,
-    recent.length && `<div class="chip-group"><h3 id="recent-programs-title">Viewed recently</h3><ul class="chips" aria-labelledby="recent-programs-title">${recent.map((v) => chip(v.id, index!.program[v.id].name, "add")).join("")}</ul></div>`,
+    others.length && `<div class="chip-group"><h3 id="also-saved-title">Also Saved</h3><ul class="chips" aria-labelledby="also-saved-title">${others.map((c) => chip(c.id, c.program.name, "add")).join("")}</ul></div>`,
+    recent.length && `<div class="chip-group"><h3 id="recent-programs-title">Viewed Recently</h3><ul class="chips" aria-labelledby="recent-programs-title">${recent.map((v) => chip(v.id, index!.program[v.id].name, "add")).join("")}</ul></div>`,
   ].filter(Boolean);
   const note = full ? `<p class="compare-full">Comparing ${MAX_COMPARE} programs. Remove one to add another.</p>` : "";
 

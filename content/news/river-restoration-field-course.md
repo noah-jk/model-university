@@ -1,5 +1,5 @@
 ---
-title: New field course follows a river's recovery after dam removal
+title: New Field Course Follows a River's Recovery After Dam Removal
 date: 2026-09-14
 summary: Environmental science students will spend weekends on the Nisqually watershed, measuring how fish and sediment return after restoration.
 author: College of Science

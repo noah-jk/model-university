@@ -1,6 +1,6 @@
 ---
 slug: admissions/international
-title: International students
+title: International Students
 description: Steps, dates, and help for students applying to Cascadia State from outside the United States, for bachelor's and graduate programs.
 ---
 

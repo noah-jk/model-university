@@ -4,6 +4,7 @@
 import type { Related } from "../lib/schemas.ts";
 import { departments, faculty, programs, services } from "../lib/catalog.ts";
 import { pagePath, subjectPath } from "../lib/urls.ts";
+import { titleCase } from "../lib/format.ts";
 
 interface Props {
   related: Related;
@@ -21,7 +22,7 @@ const groups = [
 {
   groups.map((g) => (
     <>
-      <h2>{g.heading}</h2>
+      <h2>{titleCase(g.heading)}</h2>
       <ul>{g.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>
     </>
   ))

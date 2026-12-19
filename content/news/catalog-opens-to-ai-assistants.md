@@ -1,5 +1,5 @@
 ---
-title: Cascadia State opens its catalog to AI assistants
+title: Cascadia State Opens Its Catalog to AI Assistants
 date: 2026-10-05
 summary: Students and families can now connect Claude, ChatGPT, and other assistants directly to official program, course, and service information.
 author: Office of University Communications

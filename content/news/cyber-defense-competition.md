@@ -1,5 +1,5 @@
 ---
-title: Cybersecurity team places second in regional defense competition
+title: Cybersecurity Team Places Second in Regional Defense Competition
 date: 2026-08-19
 summary: Eight students defended a simulated hospital network for 36 hours against professional attackers.
 author: College of Engineering & Computing

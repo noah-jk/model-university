@@ -11,7 +11,8 @@ API keys live only in Netlify environment variables. Never write a key into any 
 
 ## Writing (site copy, docs, comments, PRs)
 
-- Plain language, active voice, sentence case. No exclamation points.
+- Plain language, active voice. No exclamation points.
+- Headings are in title case ("Upcoming Events", "Pay Range: Registered Nurse"); buttons, links, labels, and body text are in sentence case. Data written for running text, like career names, goes through `titleCase()` in `src/lib/format.ts` where it's a heading, and `npm test` checks the fixed headings in templates and Markdown.
 - Buttons and links say what happens ("See your path", "Save to Your Path"), never "Learn more" or "Click here".
 - Name features with their constant (e.g. `WORKBENCH_LABEL`), not a literal, so renaming is one change.
 - Code reads like the code around it: small plain functions, comments that explain why, no clever abstractions.

@@ -1,12 +1,12 @@
 ---
 slug: admissions/tuition-and-aid
-title: Tuition and financial aid
+title: Tuition and Financial Aid
 description: What Cascadia State costs, and the grants, scholarships, loans, and work-study that help pay for it.
 ---
 
 Tuition at Cascadia State is charged per credit and varies by program. Each program page lists its per-credit rate and an estimated total, and the ranges on this page show what students typically pay at each level.
 
-## Financial aid
+## Financial Aid
 
 Most Cascadia State students receive financial aid. To be considered for grants, loans, and work-study, file the FAFSA, or the WASFA if you aren't eligible for federal aid, as early as you can after it opens. Use Cascadia State's school code so your results reach us.
 
@@ -17,6 +17,6 @@ Most Cascadia State students receive financial aid. To be considered for grants,
 
 Financial aid counselors host FAFSA and WASFA completion nights throughout the year and can meet one-on-one in person or online.
 
-## Paying your bill
+## Paying Your Bill
 
 Student Accounts offers payment plans that spread each term's bill over three or four installments with no interest.

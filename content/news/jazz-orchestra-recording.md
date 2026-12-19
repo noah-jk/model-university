@@ -1,5 +1,5 @@
 ---
-title: Jazz Orchestra releases its first studio recording
+title: Jazz Orchestra Releases Its First Studio Recording
 date: 2026-08-12
 summary: The student ensemble recorded an album of standards and original compositions, including three pieces by current music majors.
 author: College of Arts & Letters

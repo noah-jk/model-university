@@ -52,7 +52,7 @@ const instructor = instructorOf(c);
       {
         leadsTo.length > 0 && (
           <>
-            <h2>Prepares you for</h2>
+            <h2>Prepares You For</h2>
             <ul>{leadsTo.map((n) => <li><a href={pagePath("courses", n.id)}>{n.code}: {n.title}</a></li>)}</ul>
           </>
         )
@@ -61,7 +61,7 @@ const instructor = instructorOf(c);
       {
         programs.length > 0 && (
           <>
-            <h2>{department.field} programs</h2>
+            <h2>{department.field} Programs</h2>
             <ul>{programs.map((p) => <li><a href={pagePath("programs", p.id)}>{p.name}</a></li>)}</ul>
           </>
         )

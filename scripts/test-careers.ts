@@ -25,7 +25,7 @@ const BEFORE_CAREERS: Record<string, string> = {
   courses: "733fcdc778a0d312",
   services: "5181a262a82e0ecc",
   faculty: "b543a0e72533269e",
-  events: "15a7198082be8d30",
+  events: "f2d0958f263d84c1", // updated when the New Year's Day campus tour moved to January 8, and when event titles moved to title case
 };
 const hashOf = (name: string) => createHash("sha256").update(readFileSync(new URL(`../content/generated/${name}.json`, import.meta.url))).digest("hex").slice(0, 16);
 check(Object.entries(BEFORE_CAREERS).every(([name, hash]) => hashOf(name) === hash), "adding careers changed no other generated data");
@@ -91,7 +91,7 @@ check(meta.type === "career" && meta.department === "Nursing" && meta.college ==
 // For AI tools (#62): the Markdown copy and the JSON feed
 const site = new URL("https://example.edu");
 const md = careerMarkdown(nurse, site);
-check(md.startsWith("# Registered nurse\n") && md.includes("SOC 29-1141") && md.includes("Median salary: $") && md.includes("](https://example.edu/academics/programs/nursing-bs/)"), "Markdown copy: SOC code, pay, and absolute program links");
+check(md.startsWith("# Registered Nurse\n") && md.includes("SOC 29-1141") && md.includes("Median salary: $") && md.includes("](https://example.edu/academics/programs/nursing-bs/)"), "Markdown copy: SOC code, pay, and absolute program links");
 const res = await feed({ params: { feed: "careers" }, site } as never);
 const body = JSON.parse(await (res as Response).text());
 check(body.count === careers.length && body.careers[0].url.startsWith("https://example.edu/academics/careers/") && body.careers.every((c: { soc: string; programs: string[] }) => /^\d{2}-\d{4}$/.test(c.soc) && c.programs.length), "JSON feed: every career with its SOC code, url, and programs");

@@ -33,10 +33,10 @@ const where = e.campus === "Online" ? "Online" : `${e.location}, ${e.campus}`;
       <p class="lede"><time datetime={e.start}>{when}</time> (Pacific time)</p>
       <p class="past-notice" data-past-notice data-ends={e.end} hidden>This event has already taken place.</p>
 
-      <h2>About this event</h2>
+      <h2>About This Event</h2>
       <p>{e.description}</p>
 
-      <h2>How to attend</h2>
+      <h2>How to Attend</h2>
       <p>
         {e.registration_required ? "Registration is required. " : "No registration needed. "}
         {e.campus === "Online" ? "The link to join is emailed to registered guests the day before." : `Meet at ${e.location} on the ${e.campus}.`}

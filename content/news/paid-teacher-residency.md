@@ -1,5 +1,5 @@
 ---
-title: New paid residency puts teacher candidates in classrooms for a full year
+title: New Paid Residency Puts Teacher Candidates in Classrooms for a Full Year
 date: 2026-09-02
 summary: Partner school districts will pay a stipend to teacher candidates who spend a full school year co-teaching alongside a mentor.
 author: College of Education

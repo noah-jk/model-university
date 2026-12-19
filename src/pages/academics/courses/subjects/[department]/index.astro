@@ -25,7 +25,7 @@ const people = facultyInDepartment(d.id);
 <BaseLayout title={`${d.field} courses`} description={`All ${courses.length} ${d.field} (${d.course_prefix}) courses at ${siteConfig.name}.`}>
   <Breadcrumb items={[{ label: "Courses", href: "/academics/courses/" }, { label: d.field, href: path }]} />
   <div class="page-intro">
-    <h1>{d.field} courses</h1>
+    <h1>{d.field} Courses</h1>
     <p>{courses.length} courses from the {d.name}, {collegeOf(d).name}.</p>
   </div>
 
@@ -58,7 +58,7 @@ const people = facultyInDepartment(d.id);
   </div>
 
   <section aria-labelledby="faculty-title">
-    <h2 id="faculty-title">{d.field} faculty</h2>
+    <h2 id="faculty-title">{d.field} Faculty</h2>
     <ul>
       {people.map((f) => <li><a href={pagePath("faculty", f.id)}>{f.name}</a>, {f.role ? `${f.title} and ${f.role.toLowerCase()}` : f.title}</li>)}
     </ul>
@@ -67,7 +67,7 @@ const people = facultyInDepartment(d.id);
   {
     programs.length > 0 && (
       <section aria-labelledby="programs-title">
-        <h2 id="programs-title">{d.field} programs</h2>
+        <h2 id="programs-title">{d.field} Programs</h2>
         <ul>{programs.map((p) => <li><a href={pagePath("programs", p.id)}>{p.name}</a></li>)}</ul>
       </section>
     )
