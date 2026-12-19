@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { contrast, PAIRS, readTokens } from "../src/lib/brand.ts";
 import { titleCase } from "../src/lib/format.ts";
+import { showsStillNotSure } from "../src/lib/still-not-sure.ts";
 
 const check = (ok: unknown, message: string) => {
   if (!ok) throw new Error(message);
@@ -68,5 +69,12 @@ const headings = [
 ];
 const notTitleCase = headings.filter(([, text]) => titleCase(text) !== text);
 check(!notTitleCase.length, `headings: all ${headings.length} fixed headings in templates and Markdown are in title case${notTitleCase.length ? `; not: ${notTitleCase.map(([f, t]) => `"${t}" (${f.replace(root, "")})`).join(", ")}` : ""}`);
+
+// "Still not sure?" is for prospective students: off its own destinations and current-student sections
+const shown = ["/", "/academics/", "/academics/programs/", "/academics/programs/nursing-bs/", "/academics/careers/registered-nurse/", "/admissions/", "/admissions/tuition-and-aid/", "/about/", "/your-path/", "/search/"];
+const hidden = ["/admissions/request-info/", "/admissions/visit/schedule/", "/connect/", "/academics/courses/", "/academics/courses/cs-144/", "/academics/courses/subjects/biology/", "/services/", "/services/math-learning-lab/", "/about/faculty/", "/about/faculty/bao-abebe/", "/about/events/", "/about/events/some-event/", "/about/news/", "/about/news/some-story/"];
+check(shown.every(showsStillNotSure), `still not sure: shown on ${shown.length} prospective-student pages`);
+check(!hidden.some(showsStillNotSure), `still not sure: hidden on ${hidden.length} destination and current-student pages`);
+check(showsStillNotSure("/about/newsroom/") && showsStillNotSure("/servicesx/"), "still not sure: a section matches whole path segments only");
 
 console.log("\nBrand checks passed.");
