@@ -221,6 +221,7 @@ To run the site and the functions (MCP and search) together locally, use the Net
 - **More data:** in `scripts/generate-data.mjs`, add fields of study to `colleges`, raise the `p` probabilities in `levelTemplates`, or add course templates. Run `npm run generate` and commit the JSON.
 - **New MCP tools:** add a function in `src/lib/catalog.ts` and register it in `netlify/functions/mcp.mts` with `server.registerTool`.
 - **New fields:** add them to the generator and to `src/lib/schemas.ts`. The build fails until both agree.
+- **Dependency overrides:** `overrides` in `package.json` force patched versions of `tar`, `glob`, `minimatch`, and `css-what`. Astro and the Netlify adapter pull in older ones, which only run at build time. Remove an override once `npm ls <package>` shows the upstream packages have caught up. Dependabot (`.github/dependabot.yml`) groups updates into one weekly pull request.
 
 ## Deploy
 
