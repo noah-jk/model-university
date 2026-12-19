@@ -6,7 +6,7 @@
 import { Picture } from "astro:assets";
 import css from "../../../styles/global.css?raw";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Breadcrumb from "../../../components/Breadcrumb.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 import { getPage } from "../../../lib/pages.ts";
 import { contrast, PAIRS, readTokens } from "../../../lib/brand.ts";
 import { collegePhotos } from "../../../lib/photos.ts";
@@ -35,11 +35,12 @@ const photo = collegePhotos["College of Science"];
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <Breadcrumb items={[{ label: "Lab", href: "/lab/" }, { label: page.title, href: path }]} />
+  <PageHeader breadcrumb={[{ label: "Lab", href: "/lab/" }, { label: page.title, href: path }]}>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.description}</p>
+  </PageHeader>
   <article class="brand">
     <div class="prose">
-      <h1>{page.title}</h1>
-      <p class="lede">{page.description}</p>
       <Content />
     </div>
 

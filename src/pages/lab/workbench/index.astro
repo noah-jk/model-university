@@ -1,7 +1,7 @@
 ---
 import siteConfig from "../../../../site.config.ts";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Breadcrumb from "../../../components/Breadcrumb.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 import { getPage } from "../../../lib/pages.ts";
 import { MAX_ITEMS, MAX_NOTE, STORAGE_KEY, WORKBENCH_LABEL, WORKBENCH_PATH } from "../../../lib/workbench/types.ts";
 import { pagePath } from "../../../lib/urls.ts";
@@ -15,11 +15,11 @@ const weightNote = siteConfig.features.personalization ? "In the personalization
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <Breadcrumb items={[{ label: "Lab", href: "/lab/" }, { label: page.title, href: path }]} />
-  <article class="prose">
+  <PageHeader breadcrumb={[{ label: "Lab", href: "/lab/" }, { label: page.title, href: path }]}>
     <h1>{page.title}</h1>
     <p class="lede">{page.description}</p>
-
+  </PageHeader>
+  <article class="prose">
     {
       enabled ? (
         <section class="panel try" aria-labelledby="try-title">

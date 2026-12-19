@@ -5,7 +5,7 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import SaveButton from "../../../../components/workbench/SaveButton.astro";
 import { pageMeta } from "../../../../lib/personalization.ts";
 import AtAGlance from "../../../../components/AtAGlance.astro";
-import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import PageHeader from "../../../../components/PageHeader.astro";
 import RelatedLinks from "../../../../components/RelatedLinks.astro";
 import { eventWhen } from "../../../../lib/dates.ts";
 import { listText } from "../../../../lib/format.ts";
@@ -25,14 +25,14 @@ const where = e.campus === "Online" ? "Online" : `${e.location}, ${e.campus}`;
 ---
 
 <BaseLayout title={e.title} description={`${when}. ${e.description}`} page={pageMeta.event(e)}>
-  <Breadcrumb items={[{ label: "Events", href: "/about/events/" }, { label: e.title, href: path }]} />
+  <PageHeader breadcrumb={[{ label: "Events", href: "/about/events/" }, { label: e.title, href: path }]}>
+    <h1>{e.title}</h1>
+    <SaveButton kind="event" id={e.id} />
+    <p class="lede"><time datetime={e.start}>{when}</time> (Pacific time)</p>
+    <p class="past-notice" data-past-notice data-ends={e.end} hidden>This event has already taken place.</p>
+  </PageHeader>
   <div class="detail">
     <article>
-      <h1>{e.title}</h1>
-      <SaveButton kind="event" id={e.id} />
-      <p class="lede"><time datetime={e.start}>{when}</time> (Pacific time)</p>
-      <p class="past-notice" data-past-notice data-ends={e.end} hidden>This event has already taken place.</p>
-
       <h2>About This Event</h2>
       <p>{e.description}</p>
 

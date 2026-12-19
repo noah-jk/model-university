@@ -4,7 +4,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { getCollection } from "astro:content";
 import siteConfig from "../../../../../../site.config.ts";
 import BaseLayout from "../../../../../layouts/BaseLayout.astro";
-import Breadcrumb from "../../../../../components/Breadcrumb.astro";
+import PageHeader from "../../../../../components/PageHeader.astro";
 import { collegeOf, coursesInDepartment, facultyInDepartment, programsInDepartment } from "../../../../../lib/catalog.ts";
 import { pagePath, subjectPath } from "../../../../../lib/urls.ts";
 
@@ -23,11 +23,10 @@ const people = facultyInDepartment(d.id);
 ---
 
 <BaseLayout title={`${d.field} courses`} description={`All ${courses.length} ${d.field} (${d.course_prefix}) courses at ${siteConfig.name}.`}>
-  <Breadcrumb items={[{ label: "Courses", href: "/academics/courses/" }, { label: d.field, href: path }]} />
-  <div class="page-intro">
+  <PageHeader breadcrumb={[{ label: "Courses", href: "/academics/courses/" }, { label: d.field, href: path }]}>
     <h1>{d.field} Courses</h1>
     <p>{courses.length} courses from the {d.name}, {collegeOf(d).name}.</p>
-  </div>
+  </PageHeader>
 
   <div class="table-scroll">
     <table>

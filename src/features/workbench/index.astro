@@ -7,6 +7,7 @@
 // /data/workbench-index.json, so it always shows live content.
 import siteConfig from "../../../site.config.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import NextStep from "../../components/NextStep.astro";
 import KeepPath from "../../components/workbench/KeepPath.astro";
 import { WORKBENCH_LABEL } from "../../lib/workbench/types.ts";
@@ -22,14 +23,14 @@ const tabs = [
 ---
 
 <BaseLayout title={title} description={`Your steps, deadlines, and the offices that can help, for your start term at ${siteConfig.name}, plus the programs, courses, and events you save.`}>
-  <div class="page-intro">
+  <PageHeader>
     <h1>{title}</h1>
     <p class="lede">
       Answer two questions and we'll build your plan: every step, deadline, and office you need, for your start term. Anything you save as you browse
       shows up here too.
     </p>
     <p class="where">Saved only in this browser, never sent anywhere. <a class="note-link" href="/lab/workbench/">How {WORKBENCH_LABEL} works</a></p>
-  </div>
+  </PageHeader>
 
   <noscript><p class="panel">{WORKBENCH_LABEL} needs JavaScript, because it's kept in your browser.</p></noscript>
 
@@ -111,8 +112,6 @@ const tabs = [
 </script>
 
 <style>
-  .page-intro { max-width: var(--measure); }
-  .where { color: var(--muted); }
   .hint { margin: 0; font-size: var(--step--1); color: var(--muted); }
 
   /* Profile bar: a sentence with a select for each value */

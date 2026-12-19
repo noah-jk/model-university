@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
 ---
 
 <BaseLayout title="Page not found" description="This page doesn't exist.">
-  <div class="page-intro">
+  <PageHeader>
     <h1>Page Not Found</h1>
     <p>We couldn't find that page. It may have moved, or the address may have a typo.</p>
-  </div>
+  </PageHeader>
   <ul>
     <li><a href="/">Home</a></li>
     <li><a href="/academics/programs/">Academic programs</a></li>

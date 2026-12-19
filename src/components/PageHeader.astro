@@ -1,0 +1,49 @@
+---
+// The top of an interior page (#86): a full-width band of contours on sage
+// behind the breadcrumb, headline, and intro from the slot. Texture lives
+// only here; the page body below stays plain.
+//
+// `overlap` gives the band a deeper bottom edge, and whatever comes right
+// after it (a listing's filter panel) rises over that edge.
+import Breadcrumb from "./Breadcrumb.astro";
+
+interface Props {
+  breadcrumb?: { label: string; href: string }[];
+  overlap?: boolean;
+}
+const { breadcrumb, overlap = false } = Astro.props;
+---
+
+<div class:list={["page-header", "texture-topo", { overlap }]}>
+  <div class="page-header-inner">
+    {breadcrumb && <Breadcrumb items={breadcrumb} />}
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Full bleed from inside main, and up against the header (main's top padding) */
+  .page-header {
+    width: var(--page-width);
+    margin-inline: calc(50% - var(--page-width) / 2);
+    margin-top: calc(-1 * clamp(2rem, 6vw, 4rem));
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .page-header-inner {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3rem);
+  }
+  /* Smaller than the home and program heroes, so the content below stays in view */
+  .page-header :global(h1) { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.05; max-width: 22ch; margin-bottom: 0.35em; }
+  /* Darker than --muted, which is too faint on sage */
+  .page-header :global(p) { color: var(--basalt); max-width: 46rem; }
+  .page-header :global(p:last-child) { margin-bottom: 0; }
+  .page-header :global(.page-actions:last-child),
+  .page-header :global(.save-toggle:last-child) { margin-bottom: 0; }
+
+  /* The next element sits over the band's bottom edge */
+  .overlap { margin-bottom: 0; }
+  .overlap .page-header-inner { padding-bottom: calc(clamp(2rem, 5vw, 3rem) + 2.5rem); }
+  .overlap + :global(*) { position: relative; z-index: 1; margin-top: -2.5rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
+</style>

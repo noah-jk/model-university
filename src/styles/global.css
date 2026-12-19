@@ -186,6 +186,8 @@ th { font-weight: 600; }
 .detail { display: grid; gap: 3rem; grid-template-columns: 1fr; }
 @media (min-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr) 20rem; } }
 .detail article h2, .prose h2 { font-size: var(--step-2); margin-top: 2rem; }
+/* Under a PageHeader, the first heading in the body sits at the top */
+.detail article > h2:first-child, .prose > h2:first-child { margin-top: 0; }
 
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-s); padding: clamp(1.25rem, 3vw, 2rem); }
 .panel h2 { font-size: var(--step-2); }

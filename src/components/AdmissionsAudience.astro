@@ -4,7 +4,7 @@
 // offices, all from the enrollment rules in content/enrollment/, so the page
 // always matches Your Path.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Breadcrumb from "./Breadcrumb.astro";
+import PageHeader from "./PageHeader.astro";
 import JourneyActions from "./JourneyActions.astro";
 import PathHandoff from "./workbench/PathHandoff.astro";
 import { services } from "../lib/catalog.ts";
@@ -58,12 +58,13 @@ const typeLabel = (g: { type: string; level: string }) => (g.type === "Internati
 ---
 
 <BaseLayout title={page.title} description={page.description} page={{ type: "page", id: slug, name: page.title }}>
-  <Breadcrumb items={[{ label: "Admissions", href: "/admissions/" }, { label: page.title, href: `/${slug}/` }]} />
+  <PageHeader breadcrumb={[{ label: "Admissions", href: "/admissions/" }, { label: page.title, href: `/${slug}/` }]}>
+    <h1>{page.title}</h1>
+    <p class="lede">{page.description}</p>
+    <JourneyActions />
+  </PageHeader>
   <div class="audience">
     <article class="prose">
-      <h1>{page.title}</h1>
-      <p class="lede">{page.description}</p>
-      <JourneyActions />
       {handoff && <PathHandoff id={handoff} />}
       <Content />
     </article>
