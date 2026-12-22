@@ -2,6 +2,7 @@
 import { getPage } from "../../../../lib/pages.ts";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../../../components/Breadcrumb.astro";
+import FormBand from "../../../../components/forms/FormBand.astro";
 import VisitForm from "../../../../components/forms/VisitForm.astro";
 
 const page = await getPage("admissions/visit/schedule");
@@ -22,5 +23,7 @@ const path = "/admissions/visit/schedule/";
     <p class="lede">{page.description}</p>
     <Content />
   </div>
-  <VisitForm heading="Choose your visit" />
+  <FormBand>
+    <VisitForm heading="Choose your visit" />
+  </FormBand>
 </BaseLayout>
