@@ -1,7 +1,7 @@
 ---
 import { getPage } from "../../../lib/pages.ts";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Breadcrumb from "../../../components/Breadcrumb.astro";
+import PageHeader from "../../../components/PageHeader.astro";
 
 const page = await getPage("admissions/apply");
 const { Content } = page;
@@ -9,14 +9,15 @@ const path = "/admissions/apply/";
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <Breadcrumb items={[{ label: "Admissions", href: "/admissions/" }, { label: page.title, href: path }]} />
-  <article class="prose">
+  <PageHeader breadcrumb={[{ label: "Admissions", href: "/admissions/" }, { label: page.title, href: path }]}>
     <h1>{page.title}</h1>
     <p class="lede">{page.description}</p>
     <div class="start">
       <button type="button" class="button needs-js" data-journey-apply id="start-application">Start your application</button>
       <p id="start-note" class="note" role="status"></p>
     </div>
+  </PageHeader>
+  <article class="prose">
     <Content />
   </article>
 </BaseLayout>
@@ -31,6 +32,7 @@ const path = "/admissions/apply/";
 </script>
 
 <style>
-  .start { margin-block: 1.25rem 2rem; }
-  .note { font-size: var(--step--1); color: var(--muted); margin-top: 0.75rem; min-height: 1.5em; }
+  .start { margin-top: 1.25rem; }
+  /* Its space is kept, so the band doesn't grow when the note appears */
+  .note { font-size: var(--step--1); margin-top: 0.75rem; min-height: 1.5em; }
 </style>

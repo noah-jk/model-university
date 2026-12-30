@@ -1,0 +1,30 @@
+---
+// A form card floating on a full-width band of halftone foliage (#88), for
+// the pages that are a form (request info, schedule a visit). Foliage is too
+// uneven for text, so every word stays inside the solid card from the slot.
+// The band runs down to the footer.
+---
+
+<div class="form-band texture-foliage">
+  <div class="form-band-inner">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Full bleed from inside main, down to the footer (main's bottom padding) */
+  .form-band {
+    width: var(--page-width);
+    margin-inline: calc(50% - var(--page-width) / 2);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: calc(-1 * clamp(2rem, 6vw, 4rem));
+  }
+  .form-band-inner { max-width: var(--wrap); margin-inline: auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem); }
+  /* On foliage the card's strip would vanish into the band, so it keeps a plain edge */
+  .form-band-inner :global(.strip-top) { border-top: 1px solid var(--line) !important; }
+  .form-band-inner :global(.strip-top::after) { content: none; }
+  /* The card lifts off the foliage */
+  .form-band-inner :global(form),
+  .form-band-inner :global(.success),
+  .form-band-inner :global(noscript .panel) { box-shadow: 0 12px 32px rgb(0 0 0 / 0.22); }
+</style>

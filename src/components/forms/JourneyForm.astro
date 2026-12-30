@@ -31,7 +31,7 @@ const yourPath = siteConfig.features.workbench;
 ---
 
 <div class:list={["journey-form", { compact }]} id={id}>
-  <form class="needs-js" data-journey-form={kind} novalidate aria-labelledby={`${id}-title`}>
+  <form class="needs-js strip-top" data-journey-form={kind} novalidate aria-labelledby={`${id}-title`}>
     <Heading id={`${id}-title`}>{titleCase(heading)}</Heading>
     {
       steps && (
@@ -61,7 +61,7 @@ const yourPath = siteConfig.features.workbench;
       </button>
     </p>
   </form>
-  <div class="success" hidden>
+  <div class="success strip-top" hidden>
     <Heading class="success-title" tabindex="-1"></Heading>
     <p class="success-text"></p>
     <p><a class="button next-step" href="/admissions/"></a></p>
@@ -86,7 +86,7 @@ const yourPath = siteConfig.features.workbench;
 <style>
   /* Sized by its own width, so it fits a sidebar as well as a page */
   .journey-form { max-width: 40rem; container-type: inline-size; }
-  form, .success { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--fir); border-radius: var(--radius-s); padding: clamp(1.25rem, 3vw, 2rem); }
+  form, .success { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-s); padding: clamp(1.25rem, 3vw, 2rem); }
   h2, h3 { font-size: var(--step-2); margin-top: 0; }
   h2:focus, h3:focus { outline: none; }
   .compact form, .compact .success { padding: 1.25rem; }

@@ -2,6 +2,7 @@
 import { getPage } from "../../../lib/pages.ts";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
+import FormBand from "../../../components/forms/FormBand.astro";
 import RequestInfoForm from "../../../components/forms/RequestInfoForm.astro";
 
 const page = await getPage("admissions/request-info");
@@ -16,5 +17,7 @@ const path = "/admissions/request-info/";
     <p class="lede">{page.description}</p>
     <Content />
   </div>
-  <RequestInfoForm heading="Your details and interests" />
+  <FormBand>
+    <RequestInfoForm heading="Your details and interests" />
+  </FormBand>
 </BaseLayout>

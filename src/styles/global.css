@@ -212,8 +212,10 @@ th { font-weight: 600; }
 .texture-strip::before { content: ""; position: absolute; inset: 0; background: var(--texture-foliage); mask: url("/textures/foliage.png") center / 600px auto; }
 /* The same strip across the top of a card or panel, its one accent (#87).
    The strip is the top border, inked with foliage, so the box keeps its own
-   padding. Side insets assume the usual 1px border. */
-.strip-top { position: relative; border-top: 14px solid var(--texture-foliage-ground); }
+   padding. Side insets assume the usual 1px border. The border is !important
+   because components set their own border shorthand in scoped styles, which
+   would otherwise win and leave the strip floating above the box. */
+.strip-top { position: relative; border-top: 14px solid var(--texture-foliage-ground) !important; }
 .strip-top::after { content: ""; position: absolute; top: -14px; left: -1px; right: -1px; height: 14px; background: var(--texture-foliage); mask: url("/textures/foliage.png") center / 600px auto; border-radius: var(--radius-s) var(--radius-s) 0 0; pointer-events: none; }
 /* A grid of link cards, each topped with the strip */
 .strip-cards { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
